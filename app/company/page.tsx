@@ -80,7 +80,7 @@ export default function CompanyPage() {
         <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
           <div className="mx-auto max-w-[820px] text-center">
             <div className="mb-4 font-sans text-[80px] leading-[0.5] text-crimson-500">
-              "
+              &quot;
             </div>
             <p className="font-sans text-[26px] font-semibold leading-[1.4] text-white md:text-[32px]">
               For too long, enterprises were forced to choose between control and

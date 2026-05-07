@@ -6,6 +6,7 @@ interface UseCaseBlockProps {
   number: string;
   title: string;
   archetypes: string;
+  background?: string;
   industryReq?: string[];
   challengesSolved?: string[];
   rackoStack?: string[];
@@ -60,6 +61,7 @@ export default function UseCaseBlock({
   number,
   title,
   archetypes,
+  background,
   industryReq,
   challengesSolved,
   rackoStack,
@@ -79,7 +81,7 @@ export default function UseCaseBlock({
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="border-t border-[rgba(255,255,255,0.06)] py-20"
-      style={{ background: isEven ? "#0A0A0A" : "#0E0E0E" }}
+      style={{ background: background ?? (isEven ? "#0A0A0A" : "#0E0E0E") }}
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 md:px-10 xl:px-16">
         <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">

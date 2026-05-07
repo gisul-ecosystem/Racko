@@ -14,7 +14,7 @@ export default function QuoteSection() {
           className="mx-auto max-w-[780px] text-center"
         >
           <div className="mb-6 font-sans text-[80px] leading-[0.5] text-crimson-500">
-            "
+            &quot;
           </div>
           <p className="font-sans text-[28px] font-semibold leading-[1.4] text-white">
             Racko gave us the operational simplicity of cloud on infrastructure we
