@@ -17,7 +17,7 @@ const partners = ["AWS Partner", "Azure Authorized", "GCP Partner"];
 
 export default function TrustStrip() {
   return (
-    <section className="border-b border-t border-[rgba(255,255,255,0.08)] bg-[#161616] pb-[56px] pt-[56px] md:pb-[64px] md:pt-[72px] xl:pb-16 xl:pt-12">
+    <section className="border-b border-t border-[rgba(255,255,255,0.08)] bg-[#161616] py-10">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8 xl:px-8">
         <div className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#6B6B6B]">
           Trusted by infrastructure teams at

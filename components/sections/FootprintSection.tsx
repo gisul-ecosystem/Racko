@@ -12,13 +12,13 @@ const partners = ["AWS", "GCP", "Azure", "Oracle", "OpenAI", "Anthropic"];
 
 export default function FootprintSection() {
   return (
-    <section className="bg-[#0A0A0A] pb-20 pt-[120px]">
-      <div className="mx-auto grid w-full max-w-[1400px] items-center gap-12 px-6 lg:grid-cols-2 lg:gap-20 xl:px-8">
+    <section className="min-h-[600px] bg-[#0A0A0A] py-0">
+      <div className="mx-auto grid w-full max-w-[1400px] items-center gap-12 px-6 lg:grid-cols-[1fr_1.4fr] lg:gap-20 xl:px-8">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-crimson-500">
             INFRASTRUCTURE FOOTPRINT
           </p>
-          <h2 className="mt-5 font-sans text-[38px] font-extrabold leading-[1.1] text-white md:text-[52px]">
+          <h2 className="mt-5 font-sans text-[clamp(36px,3.5vw,52px)] font-extrabold leading-[1.1] text-white">
             A controlled infrastructure backbone
             <br />
             across India.
@@ -68,15 +68,14 @@ export default function FootprintSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="relative flex h-full min-h-[400px] w-full items-center justify-center"
+          className="relative flex h-full min-h-[500px] w-full items-center justify-center lg:-mr-16 xl:-mr-20"
         >
-          <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
+          <div className="relative flex min-h-[500px] h-full w-full items-center justify-center overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/india-map.png"
               alt="Racko India infrastructure network — Mumbai, Noida, Chennai data centres"
-              className="w-full h-auto object-contain"
-              style={{ maxHeight: "560px", display: "block" }}
+              className="block h-full min-h-[500px] w-full object-contain object-right"
             />
           </div>
         </motion.div>

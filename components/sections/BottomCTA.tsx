@@ -12,7 +12,7 @@ export default function BottomCTA({
   subline = "Get cloud-native performance.",
 }: BottomCTAProps) {
   return (
-    <section className="relative overflow-hidden bg-bg-900 pb-20 pt-[56px] md:pt-[72px] xl:pt-[140px] before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(ellipse_600px_400px_at_50%_50%,rgba(185,28,28,0.06)_0%,transparent_70%)] before:content-['']">
+    <section className="relative overflow-hidden bg-bg-900 py-28 before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(ellipse_600px_400px_at_50%_50%,rgba(185,28,28,0.06)_0%,transparent_70%)] before:content-['']">
       <div className="relative z-10 mx-auto max-w-[680px] px-6 text-center xl:px-8">
         <p
           className="font-mono mb-7 text-[10px] font-medium uppercase tracking-[0.1em] text-crimson-500"

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import BookDemoModal from "@/components/ui/BookDemoModal";
+import { DemoModalProvider } from "@/components/ui/DemoModalContext";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import { GeistMono, GeistSans, fontVariables } from "@/lib/fonts";
@@ -21,9 +23,12 @@ export default function RootLayout({
       className={`${fontVariables} ${GeistSans.variable} ${GeistMono.variable}`}
     >
       <body className="bg-bg-900 text-text-body font-sans antialiased">
-        <Navbar />
-        {children}
-        <Footer />
+        <DemoModalProvider>
+          <Navbar />
+          {children}
+          <Footer />
+          <BookDemoModal />
+        </DemoModalProvider>
       </body>
     </html>
   );

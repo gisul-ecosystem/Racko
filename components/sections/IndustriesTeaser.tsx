@@ -57,7 +57,7 @@ const fadeUp = {
 
 export default function IndustriesTeaser({ id }: IndustriesTeaserProps) {
   return (
-    <section id={id} className="bg-[#0A0A0A] py-20">
+    <section id={id} className="bg-[#0A0A0A] py-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
         <motion.div
           variants={fadeUp}

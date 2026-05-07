@@ -29,7 +29,7 @@ type InsightsSectionProps = {
 
 export default function InsightsSection({ id }: InsightsSectionProps) {
   return (
-    <section id={id} className="bg-bg-900 py-[56px] md:py-[72px] xl:py-[120px]">
+    <section id={id} className="bg-bg-900 py-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
         <motion.div
           variants={fadeUp}

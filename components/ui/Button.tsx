@@ -4,8 +4,7 @@ import { forwardRef } from "react";
 import { clsx } from "clsx";
 import type { ButtonProps as SharedButtonProps } from "@/types";
 
-export type ButtonProps = SharedButtonProps &
-  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onClick">;
+export type ButtonProps = SharedButtonProps & React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:

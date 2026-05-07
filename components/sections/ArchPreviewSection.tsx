@@ -53,10 +53,7 @@ export default function ArchPreviewSection({
   docsHref = "/platform",
 }: ArchPreviewSectionProps) {
   return (
-    <section
-      id={id}
-      className="bg-bg-900 pb-[56px] pt-20 md:pb-[72px] xl:pb-[120px]"
-    >
+    <section id={id} className="bg-bg-900 py-24">
       <div className="mx-auto grid w-full max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-12 px-6 lg:items-start lg:gap-20 xl:px-8">
         <div>
           <p

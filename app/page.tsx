@@ -27,14 +27,14 @@ export default function HomePage() {
       <ProblemSection />
       <FootprintSection />
       <WhyRackoSection />
+      <SolutionsTeaser bgImage="/images/solutions-bg.png" />
       <WorkloadPlacementSection />
-      <OutcomesSection />
+      <OutcomesSection bgImage="/images/outcomes-bg.png" />
       <IndustriesTeaser />
       <ArchPreviewSection />
       <SecuritySection />
       <QuoteSection />
       <InsightsSection />
-      <SolutionsTeaser />
       <BottomCTA />
     </>
   );

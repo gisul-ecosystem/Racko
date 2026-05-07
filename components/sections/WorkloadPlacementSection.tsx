@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const workloads: Array<{
   id: string;
@@ -91,11 +91,52 @@ const RESULTS: Record<
 };
 
 export default function WorkloadPlacementSection() {
-  const [selected, setSelected] = useState<string | null>(null);
+  const workloadIds = workloads.map((workload) => workload.id);
+  const [selected, setSelected] = useState<string>("stable");
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const autoPlayRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const inactivityRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleCardClick = (id: string) => {
+    setSelected(id);
+    setIsAutoPlaying(false);
+    if (autoPlayRef.current) clearInterval(autoPlayRef.current);
+  };
+
+  const handleCardClickWithResume = (id: string) => {
+    handleCardClick(id);
+    if (inactivityRef.current) clearTimeout(inactivityRef.current);
+    inactivityRef.current = setTimeout(() => {
+      setIsAutoPlaying(true);
+    }, 8000);
+  };
+
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+
+    autoPlayRef.current = setInterval(() => {
+      setSelected((prev) => {
+        const currentIndex = workloadIds.indexOf(prev);
+        const nextIndex = (currentIndex + 1) % workloadIds.length;
+        return workloadIds[nextIndex];
+      });
+    }, 2800);
+
+    return () => {
+      if (autoPlayRef.current) clearInterval(autoPlayRef.current);
+    };
+  }, [isAutoPlaying, workloadIds]);
+
+  useEffect(() => {
+    return () => {
+      if (autoPlayRef.current) clearInterval(autoPlayRef.current);
+      if (inactivityRef.current) clearTimeout(inactivityRef.current);
+    };
+  }, []);
 
   const cardClass = (id: string) =>
     [
-      "cursor-pointer rounded-[4px] border p-6 text-left",
+      "relative cursor-pointer overflow-hidden rounded-[4px] border p-6 text-left",
       "transition-all duration-200",
       selected === id
         ? "border-[#B91C1C] bg-[rgba(185,28,28,0.08)]"
@@ -104,7 +145,7 @@ export default function WorkloadPlacementSection() {
     ].join(" ");
 
   return (
-    <section className="bg-[#0E0E0E] py-[120px]">
+    <section className="bg-[#0E0E0E] py-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
         <div className="mx-auto max-w-[900px] text-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-crimson-500">
@@ -122,7 +163,7 @@ export default function WorkloadPlacementSection() {
             <button
               key={workload.id}
               type="button"
-              onClick={() => setSelected(workload.id)}
+              onClick={() => handleCardClickWithResume(workload.id)}
               className={cardClass(workload.id)}
             >
               <p className="font-mono text-[9px] text-crimson-500">{workload.number}</p>
@@ -132,86 +173,100 @@ export default function WorkloadPlacementSection() {
               <p className="mt-1 font-sans text-[12px] text-[#A1A1A1]">
                 {workload.example}
               </p>
+              {selected === workload.id && isAutoPlaying ? (
+                <div className="absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden bg-[rgba(185,28,28,0.2)]">
+                  <motion.div
+                    key={selected}
+                    className="h-full bg-[#B91C1C]"
+                    style={{ originX: 0 }}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 2.8, ease: "linear" }}
+                  />
+                </div>
+              ) : null}
             </button>
           ))}
         </div>
 
-        <div className="mt-6 min-h-[180px] w-full max-w-[1100px] mx-auto rounded-[4px] border border-[rgba(255,255,255,0.08)] bg-[#161616] overflow-hidden">
+        <div className="mb-4 mt-6 flex items-center justify-center gap-2">
+          {workloadIds.map((id) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => handleCardClickWithResume(id)}
+              className={`h-[6px] rounded-[3px] border-0 p-0 transition-all duration-300 ${
+                selected === id ? "w-5 bg-[#B91C1C]" : "w-[6px] bg-[rgba(255,255,255,0.15)]"
+              }`}
+            />
+          ))}
+          <span className="ml-2 font-mono text-[9px] text-[#3D3D3D]">
+            {isAutoPlaying ? "AUTO" : "PAUSED"}
+          </span>
+        </div>
+
+        <div className="mx-auto min-h-[200px] w-full max-w-[1100px] overflow-hidden rounded-[4px] border border-[rgba(255,255,255,0.08)] bg-[#161616]">
           <AnimatePresence mode="wait">
-            {!selected ? (
-              <motion.div
-                key="empty"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex h-[180px] items-center justify-center"
-              >
-                <p className="font-mono text-[12px] text-[#3D3D3D]">
-                  Select a workload type to see the recommended infrastructure model.
+            <motion.div
+              key={selected}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="grid grid-cols-4 gap-0 divide-x divide-[rgba(255,255,255,0.06)] p-8"
+            >
+              <div className="pr-8">
+                <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D]">
+                  RECOMMENDED FOR
                 </p>
-              </motion.div>
-            ) : (
-              <motion.div
-                key={selected}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="grid grid-cols-4 gap-0 divide-x divide-[rgba(255,255,255,0.06)] p-8"
-              >
-                <div className="pr-8">
+                <p className="font-sans text-[15px] font-bold leading-[1.3] text-white">
+                  {RESULTS[selected].recommended}
+                </p>
+                <div className="mt-3 h-[2px] w-8 bg-[#B91C1C]" />
+              </div>
+
+              <div className="px-8">
+                <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D]">
+                  WHY IT FITS
+                </p>
+                <p className="font-sans text-[13px] leading-[1.6] text-[#A1A1A1]">
+                  {RESULTS[selected].why}
+                </p>
+              </div>
+
+              <div className="px-8">
+                <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D]">
+                  RACKO SERVICES
+                </p>
+                <div className="flex flex-col gap-2">
+                  {RESULTS[selected].services.map((s) => (
+                    <div key={s} className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] text-[#B91C1C]">{">"}</span>
+                      <span className="font-mono text-[11px] text-[#6B6B6B]">{s}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between pl-8">
+                <div>
                   <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D]">
-                    RECOMMENDED FOR
+                    NEXT STEP
                   </p>
-                  <p className="font-sans text-[15px] font-bold text-white leading-[1.3]">
-                    {RESULTS[selected].recommended}
-                  </p>
-                  <div className="mt-3 h-[2px] w-8 bg-[#B91C1C]" />
-                </div>
-
-                <div className="px-8">
-                  <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D]">
-                    WHY IT FITS
-                  </p>
-                  <p className="font-sans text-[13px] text-[#A1A1A1] leading-[1.6]">
-                    {RESULTS[selected].why}
+                  <p className="font-sans text-[13px] text-[#6B6B6B]">
+                    Tell us about this workload. We&apos;ll recommend the right
+                    environment and migration path.
                   </p>
                 </div>
 
-                <div className="px-8">
-                  <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D]">
-                    RACKO SERVICES
-                  </p>
-                  <div className="flex flex-col gap-2">
-                    {RESULTS[selected].services.map((s) => (
-                      <div key={s} className="flex items-center gap-2">
-                        <span className="font-mono text-[10px] text-[#B91C1C]">{">"}</span>
-                        <span className="font-mono text-[11px] text-[#6B6B6B]">{s}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pl-8 flex flex-col justify-between">
-                  <div>
-                    <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D]">
-                      NEXT STEP
-                    </p>
-                    <p className="font-sans text-[13px] text-[#6B6B6B]">
-                      Tell us about this workload. We&apos;ll recommend the right
-                      environment and migration path.
-                    </p>
-                  </div>
-
-                  <Link
-                    href={RESULTS[selected].cta}
-                    className="mt-6 inline-flex items-center justify-center rounded-[3px] bg-[#B91C1C] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-white hover:bg-[#DC2626] transition-colors duration-150"
-                  >
-                    Assess this workload →
-                  </Link>
-                </div>
-              </motion.div>
-            )}
+                <Link
+                  href={RESULTS[selected].cta}
+                  className="mt-6 inline-flex items-center justify-center rounded-[3px] bg-[#B91C1C] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-white transition-colors duration-150 hover:bg-[#DC2626]"
+                >
+                  Assess this workload →
+                </Link>
+              </div>
+            </motion.div>
           </AnimatePresence>
         </div>
       </div>

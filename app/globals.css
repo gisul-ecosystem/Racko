@@ -130,3 +130,22 @@ body::before {
   scrollbar-width: none;
 }
 
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flowLine {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+input[type="date"] {
+  color-scheme: dark;
+}
+

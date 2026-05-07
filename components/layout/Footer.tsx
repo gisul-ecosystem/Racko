@@ -23,6 +23,7 @@ const footerColumns = [
       { label: "Manufacturing", href: "/industries/manufacturing" },
       { label: "Healthcare", href: "/industries/healthcare" },
     ],
+    useCasesHref: "/use-cases",
   },
   {
     title: "Migration",
@@ -45,21 +46,9 @@ const footerColumns = [
     ],
   },
   {
-    title: "Resources",
-    links: [
-      { label: "Guides", href: "/resources#guides" },
-      { label: "Checklists", href: "/resources#checklists" },
-      { label: "Architecture Briefs", href: "/resources#briefs" },
-      { label: "Case Studies", href: "/resources#case-studies" },
-      { label: "Blog", href: "/resources#blog" },
-    ],
-  },
-  {
     title: "Company",
     links: [
       { label: "About", href: "/company" },
-      { label: "Resources", href: "/resources" },
-      { label: "Case Studies", href: "/resources#case-studies" },
       { label: "Partners", href: "/company#partners" },
       { label: "Contact", href: "/company#contact" },
     ],
@@ -72,7 +61,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-[rgba(255,255,255,0.08)] bg-bg-900 pb-10 pt-20">
       <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[220px_repeat(6,minmax(0,1fr))]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[220px_repeat(5,minmax(0,1fr))]">
           <div>
             <Link href="/" className="inline-flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -125,6 +114,14 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
+              {column.useCasesHref ? (
+                <Link
+                  href={column.useCasesHref}
+                  className="mt-4 inline-flex font-mono text-[10px] uppercase tracking-[0.06em] text-[#B91C1C] no-underline transition-colors duration-150 hover:text-[#DC2626]"
+                >
+                  Use Cases →
+                </Link>
+              ) : null}
             </div>
           ))}
         </div>

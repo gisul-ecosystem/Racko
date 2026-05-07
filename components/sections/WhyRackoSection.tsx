@@ -61,7 +61,7 @@ function ValueBadge({
 
 export default function WhyRackoSection() {
   return (
-    <section className="bg-[#0E0E0E] py-[120px]">
+    <section className="bg-[#0E0E0E] py-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
         <div className="mx-auto max-w-[900px] text-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-crimson-500">

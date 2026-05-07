@@ -1,5 +1,6 @@
 import BottomCTA from "@/components/sections/BottomCTA";
 import Button from "@/components/ui/Button";
+import BookDemoTriggerButton from "@/components/ui/BookDemoTriggerButton";
 import Eyebrow from "@/components/ui/Eyebrow";
 
 export const metadata = {
@@ -223,9 +224,7 @@ export default function CompanyPage() {
               respond within one business day.
             </p>
             <div className="mt-7 flex max-w-[280px] flex-col gap-2.5">
-              <Button type="button" variant="primary" size="md">
-                Book a Demo
-              </Button>
+              <BookDemoTriggerButton variant="primary" size="md" />
               <Button type="button" variant="secondary" size="md">
                 Talk to an Expert
               </Button>

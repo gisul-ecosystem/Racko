@@ -330,11 +330,9 @@ export default function Hero({ bgImage }: HeroProps) {
                 transition={{ duration: 0.55, ease: "easeOut" as const, delay: 0 }}
                 className="font-sans text-[clamp(44px,5vw,64px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-white"
               >
-                Infrastructure built around
+                The Right Infrastructure
                 <br />
-                your workloads.
-                <br />
-                <span className="text-[#B91C1C]">Not around one cloud ideology.</span>
+                <span className="text-[#B91C1C]">For Every Workload.</span>
               </motion.h1>
 
               <motion.p
@@ -343,9 +341,10 @@ export default function Hero({ bgImage }: HeroProps) {
                 transition={{ duration: 0.55, ease: "easeOut" as const, delay: 0.12 }}
                 className="mt-3 max-w-[520px] font-sans text-[16px] font-normal leading-[1.65] text-[#6B6B6B] md:mt-4"
               >
-                Racko delivers bare metal, VPS, private cloud, GPU-ready infrastructure,
-                hybrid cloud migration, AI infrastructure, and managed operations across
-                controlled environments in Mumbai, Noida, and Chennai.
+                Enterprises use Racko to run stable, sensitive, AI, latency-critical,
+                and cost-predictable workloads with bare metal, VPS, private cloud,
+                GPU-ready infrastructure, hybrid cloud migration, and managed
+                operations.
               </motion.p>
 
               <motion.div

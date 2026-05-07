@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function QuoteSection() {
   return (
-    <section className="bg-[#0E0E0E] py-[100px]">
+    <section className="bg-[#0E0E0E] py-20">
       <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
