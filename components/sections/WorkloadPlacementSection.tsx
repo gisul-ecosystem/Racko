@@ -1,0 +1,220 @@
+"use client";
+
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+
+const workloads: Array<{
+  id: string;
+  number: string;
+  label: string;
+  example: string;
+}> = [
+  {
+    id: "stable",
+    number: "01",
+    label: "Stable Workloads",
+    example: "Production databases, ERP systems, core apps",
+  },
+  {
+    id: "sensitive",
+    number: "02",
+    label: "Sensitive Workloads",
+    example: "Healthcare data, financial records, PHI",
+  },
+  {
+    id: "latency",
+    number: "03",
+    label: "Latency-Heavy Workloads",
+    example: "Contact centres, industrial systems, real-time apps",
+  },
+  {
+    id: "elastic",
+    number: "04",
+    label: "Elastic Workloads",
+    example: "Seasonal traffic, dev/test, burst compute",
+  },
+  {
+    id: "ai",
+    number: "05",
+    label: "AI Workloads",
+    example: "Model training, inference, LLM deployments",
+  },
+  {
+    id: "cost",
+    number: "06",
+    label: "Cost-Predictable Workloads",
+    example: "Long-running batch, analytics, archival",
+  },
+];
+
+const RESULTS: Record<
+  string,
+  { recommended: string; why: string; services: string[]; cta: string }
+> = {
+  stable: {
+    recommended: "Bare Metal · Mumbai / Noida / Chennai",
+    why: "Predictable load, cost control, no noisy-neighbour risk. Physical infrastructure delivers consistent performance and eliminates variable cloud billing.",
+    services: ["Bare Metal", "Private Cloud", "Managed Ops", "Backup / DR"],
+    cta: "/assessment",
+  },
+  sensitive: {
+    recommended: "Private Cloud · Local Infrastructure",
+    why: "Data sovereignty, access governance, and audit trails require dedicated, controlled environments inside Indian jurisdiction.",
+    services: ["Private Cloud", "Security & Governance", "Backup/DR", "Monitoring"],
+    cta: "/assessment",
+  },
+  latency: {
+    recommended: "Bare Metal · Local Infrastructure",
+    why: "Co-location near operations eliminates the latency penalty of cloud regions for real-time and industrial systems.",
+    services: ["Bare Metal", "VPS", "Local Infra", "Managed Ops"],
+    cta: "/assessment",
+  },
+  elastic: {
+    recommended: "Hybrid Cloud",
+    why: "Elastic demand needs cloud burst capacity — with Racko as the orchestration and governance layer across environments.",
+    services: ["Hybrid Cloud", "Cloud Migration", "Managed Ops", "Cost Optimisation"],
+    cta: "/assessment",
+  },
+  ai: {
+    recommended: "GPU Infrastructure",
+    why: "Training and inference require purpose-built GPU environments with cost-per-inference attribution and managed lifecycle.",
+    services: ["GPU Infra", "AI Deployment", "Managed Ops", "Hybrid Cloud"],
+    cta: "/assessment",
+  },
+  cost: {
+    recommended: "Bare Metal · Private Cloud",
+    why: "Fixed workloads on owned infrastructure eliminate variable cloud billing and deliver predictable cost-performance economics.",
+    services: ["Bare Metal", "Private Cloud", "Managed Ops", "Lifecycle Support"],
+    cta: "/assessment",
+  },
+};
+
+export default function WorkloadPlacementSection() {
+  const [selected, setSelected] = useState<string | null>(null);
+
+  const cardClass = (id: string) =>
+    [
+      "cursor-pointer rounded-[4px] border p-6 text-left",
+      "transition-all duration-200",
+      selected === id
+        ? "border-[#B91C1C] bg-[rgba(185,28,28,0.08)]"
+        : "border-[rgba(255,255,255,0.08)] bg-[#1A1A1A]",
+      "hover:border-[rgba(255,255,255,0.14)] hover:bg-[#242424]",
+    ].join(" ");
+
+  return (
+    <section className="bg-[#0E0E0E] py-[120px]">
+      <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+        <div className="mx-auto max-w-[900px] text-center">
+          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-crimson-500">
+            WORKLOAD PLACEMENT
+          </p>
+          <h2 className="mt-5 font-sans text-[36px] font-extrabold leading-[1.1] text-white md:text-[52px]">
+            Not every workload belongs
+            <br />
+            in the same place.
+          </h2>
+        </div>
+
+        <div className="mx-auto mb-0 mt-12 grid max-w-[720px] grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
+          {workloads.map((workload) => (
+            <button
+              key={workload.id}
+              type="button"
+              onClick={() => setSelected(workload.id)}
+              className={cardClass(workload.id)}
+            >
+              <p className="font-mono text-[9px] text-crimson-500">{workload.number}</p>
+              <p className="mt-2 font-sans text-[15px] font-semibold text-white">
+                {workload.label}
+              </p>
+              <p className="mt-1 font-sans text-[12px] text-[#A1A1A1]">
+                {workload.example}
+              </p>
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-6 min-h-[180px] w-full max-w-[1100px] mx-auto rounded-[4px] border border-[rgba(255,255,255,0.08)] bg-[#161616] overflow-hidden">
+          <AnimatePresence mode="wait">
+            {!selected ? (
+              <motion.div
+                key="empty"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="flex h-[180px] items-center justify-center"
+              >
+                <p className="font-mono text-[12px] text-[#3D3D3D]">
+                  Select a workload type to see the recommended infrastructure model.
+                </p>
+              </motion.div>
+            ) : (
+              <motion.div
+                key={selected}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className="grid grid-cols-4 gap-0 divide-x divide-[rgba(255,255,255,0.06)] p-8"
+              >
+                <div className="pr-8">
+                  <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D]">
+                    RECOMMENDED FOR
+                  </p>
+                  <p className="font-sans text-[15px] font-bold text-white leading-[1.3]">
+                    {RESULTS[selected].recommended}
+                  </p>
+                  <div className="mt-3 h-[2px] w-8 bg-[#B91C1C]" />
+                </div>
+
+                <div className="px-8">
+                  <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D]">
+                    WHY IT FITS
+                  </p>
+                  <p className="font-sans text-[13px] text-[#A1A1A1] leading-[1.6]">
+                    {RESULTS[selected].why}
+                  </p>
+                </div>
+
+                <div className="px-8">
+                  <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D]">
+                    RACKO SERVICES
+                  </p>
+                  <div className="flex flex-col gap-2">
+                    {RESULTS[selected].services.map((s) => (
+                      <div key={s} className="flex items-center gap-2">
+                        <span className="font-mono text-[10px] text-[#B91C1C]">{">"}</span>
+                        <span className="font-mono text-[11px] text-[#6B6B6B]">{s}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pl-8 flex flex-col justify-between">
+                  <div>
+                    <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D]">
+                      NEXT STEP
+                    </p>
+                    <p className="font-sans text-[13px] text-[#6B6B6B]">
+                      Tell us about this workload. We&apos;ll recommend the right
+                      environment and migration path.
+                    </p>
+                  </div>
+
+                  <Link
+                    href={RESULTS[selected].cta}
+                    className="mt-6 inline-flex items-center justify-center rounded-[3px] bg-[#B91C1C] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-white hover:bg-[#DC2626] transition-colors duration-150"
+                  >
+                    Assess this workload →
+                  </Link>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+}
