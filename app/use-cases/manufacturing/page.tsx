@@ -180,7 +180,7 @@ export default function ManufacturingUseCasesPage() {
   return (
     <>
       <section className="bg-[#0A0A0A] pb-20 pt-[140px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-crimson-500">
             MANUFACTURING
           </p>
@@ -222,7 +222,7 @@ export default function ManufacturingUseCasesPage() {
             </p>
           </div>
           <Button variant="primary" href="/assessment" arrow>
-            Get Infrastructure Assessment
+            Book a Racko Meet
           </Button>
         </div>
       </section>

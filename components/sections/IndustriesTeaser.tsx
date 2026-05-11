@@ -26,9 +26,9 @@ const industries = [
   {
     id: "ai-native",
     label: "AI-NATIVE",
-    title: "AI-Native Companies",
+    title: "AI-Native Startups",
     desc: "GPU compute, inference environments, and MLOps pipelines for teams building on AI.",
-    href: "/industries/ai-native",
+    href: "/industries/ai-startups",
   },
   {
     id: "bpo-kpo",
@@ -58,7 +58,7 @@ const fadeUp = {
 export default function IndustriesTeaser({ id }: IndustriesTeaserProps) {
   return (
     <section id={id} className="bg-[#0A0A0A] py-24">
-      <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -67,7 +67,7 @@ export default function IndustriesTeaser({ id }: IndustriesTeaserProps) {
           className="mx-auto mb-12 max-w-[900px] text-center"
         >
           <Eyebrow label="INDUSTRIES" centered />
-          <h2 className="font-sans text-[34px] font-extrabold leading-[1.08] tracking-[-0.03em] text-bg-50 md:text-[44px]">
+          <h2 className="font-sans text-[clamp(1.625rem,4.5vw,2.75rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-bg-50 md:text-[44px]">
             Built for the teams running critical infrastructure.
           </h2>
         </motion.div>

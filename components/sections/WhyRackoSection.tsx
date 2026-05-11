@@ -62,7 +62,7 @@ function ValueBadge({
 export default function WhyRackoSection() {
   return (
     <section className="bg-[#0E0E0E] py-24">
-      <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
         <div className="mx-auto max-w-[900px] text-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-crimson-500">
             WHY RACKO
@@ -74,7 +74,8 @@ export default function WhyRackoSection() {
           </h2>
         </div>
 
-        <div className="mx-auto mt-14 w-full max-w-[1100px] overflow-hidden rounded-[4px] border border-[rgba(255,255,255,0.08)]">
+        <div className="mx-auto mt-14 w-full max-w-[1100px] overflow-x-auto rounded-[4px] border border-[rgba(255,255,255,0.08)]">
+          <div className="min-w-[820px]">
           <div className="grid grid-cols-[220px_1fr_1fr_1fr] border-b border-[rgba(255,255,255,0.08)] bg-[#1A1A1A]">
             <div className="px-5 py-4" />
             <div className="px-5 py-4 font-mono text-[10px] uppercase tracking-[0.08em] text-[#6B6B6B]">
@@ -108,7 +109,7 @@ export default function WhyRackoSection() {
                   index % 2 === 0 ? "bg-[#0E0E0E]" : "bg-[#161616]"
                 }`}
               >
-                <div className="px-5 py-4 font-sans text-[13px] font-medium text-white">
+                <div className="px-5 py-4 font-sans text-[12px] font-medium text-white sm:text-[13px]">
                   {row.capability}
                 </div>
                 <div className="px-5 py-4">
@@ -123,6 +124,7 @@ export default function WhyRackoSection() {
               </motion.div>
             ))}
           </motion.div>
+          </div>
         </div>
 
         <div className="mt-10 text-center">
@@ -133,7 +135,7 @@ export default function WhyRackoSection() {
             href="/assessment"
             className="mt-4 inline-flex font-mono text-[13px] text-crimson-500 transition-colors duration-200 hover:text-crimson-400"
           >
-            Get Infrastructure Assessment →
+            Get Infrastructure Assessment ?
           </Link>
         </div>
       </div>

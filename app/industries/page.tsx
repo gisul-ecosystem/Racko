@@ -4,7 +4,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 export const metadata = {
   title: "Industries — Racko",
   description:
-    "Infrastructure built for EdTech, Healthcare, AI-native companies, BPO/KPO, and Manufacturing.",
+    "Infrastructure built for EdTech, Healthcare, AI-native startups, BPO/KPO, and Manufacturing.",
 };
 
 type IndustryDetail = {
@@ -45,7 +45,7 @@ const industries: IndustryDetail[] = [
       "Dedicated private environments with policy-enforced data placement and full audit log collection — aligned to HIPAA operational requirements.",
   },
   {
-    label: "AI-NATIVE COMPANIES",
+    label: "AI-NATIVE STARTUPS",
     title: "GPU compute with the governance to reach production.",
     desc: "AI-native teams need GPU access, fast — but also need the cost economics, model governance, and inference management that public cloud GPU instances don't provide.",
     requirements: [
@@ -92,7 +92,7 @@ export default function IndustriesPage() {
   return (
     <>
       <section className="bg-[#0A0A0A] pb-[100px] pt-[160px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
           <Eyebrow label="INDUSTRIES" />
           <h1 className="mt-4 font-sans text-[48px] font-extrabold leading-[1.02] tracking-[-0.03em] text-white md:text-[72px]">
             Built for the teams running

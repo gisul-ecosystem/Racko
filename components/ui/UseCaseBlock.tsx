@@ -47,7 +47,7 @@ function Column({
             >
               {">"}
             </span>
-            <span className="font-sans text-[13px] leading-[1.6] text-[#A1A1A1]">
+            <span className="min-w-0 break-words font-sans text-[13px] leading-[1.6] text-[#A1A1A1]">
               {item}
             </span>
           </div>
@@ -83,7 +83,7 @@ export default function UseCaseBlock({
       className="border-t border-[rgba(255,255,255,0.06)] py-20"
       style={{ background: background ?? (isEven ? "#0A0A0A" : "#0E0E0E") }}
     >
-      <div className="mx-auto w-full max-w-[1280px] px-6 md:px-10 xl:px-16">
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 xl:px-10">
         <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <p className="font-mono text-[11px] font-medium text-crimson-500">

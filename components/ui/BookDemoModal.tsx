@@ -14,6 +14,8 @@ interface FormData {
   date: string;
   timeSlot: string;
   industry: string;
+  goal: string;
+  productInterest: string[];
 }
 
 const initialForm: FormData = {
@@ -25,6 +27,8 @@ const initialForm: FormData = {
   date: "",
   timeSlot: "",
   industry: "",
+  goal: "",
+  productInterest: [],
 };
 
 const timeSlots = [
@@ -54,7 +58,31 @@ const industryOptions = [
   { value: "other", label: "Other" },
 ];
 
-type Errors = Partial<Record<keyof FormData, string>>;
+const productInterestOptions = [
+  { id: "vps-cloud-vps", label: "VPS / Cloud VPS" },
+  { id: "dedicated-cloud", label: "Dedicated Cloud" },
+  { id: "gpu-cloud", label: "GPU Cloud" },
+  { id: "private-cloud", label: "Private Cloud" },
+  { id: "cloudlabs-sandboxes", label: "CloudLabs / Sandboxes" },
+  { id: "s3-storage", label: "S3 Storage" },
+  { id: "backup-storage", label: "Backup Storage" },
+  { id: "web-hosting", label: "Web Hosting" },
+  { id: "managed-operations", label: "Managed Operations" },
+] as const;
+
+const goalOptions = [
+  { value: "reduce-cloud-cost", label: "Reduce cloud cost" },
+  { value: "uptime-reliability", label: "Improve uptime and reliability" },
+  { value: "backup-dr", label: "Add backup and DR" },
+  { value: "ai-gpu", label: "Deploy AI / GPU workloads" },
+  { value: "goal-launch-cloudlabs", label: "Launch CloudLabs or sandboxes" },
+  { value: "scale-workloads", label: "Scale existing workloads" },
+  { value: "migrate-provider", label: "Migrate from current provider" },
+  { value: "benchmark-sku", label: "Benchmark cloud SKU options" },
+  { value: "not-sure", label: "Not sure — need assessment" },
+];
+
+type Errors = Partial<Record<Exclude<keyof FormData, "productInterest">, string>>;
 
 export default function BookDemoModal() {
   const { isOpen, closeModal } = useDemoModal();
@@ -95,9 +123,21 @@ export default function BookDemoModal() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, closeModal]);
 
-  const setField = (field: keyof FormData, value: string) => {
+  const setField = (field: keyof Omit<FormData, "productInterest">, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: undefined }));
+  };
+
+  const toggleProductInterest = (id: string) => {
+    setFormData((prev) => {
+      const has = prev.productInterest.includes(id);
+      return {
+        ...prev,
+        productInterest: has
+          ? prev.productInterest.filter((x) => x !== id)
+          : [...prev.productInterest, id],
+      };
+    });
   };
 
   const validateCurrentStep = () => {
@@ -115,6 +155,7 @@ export default function BookDemoModal() {
       if (!formData.company.trim()) nextErrors.company = "Company name is required.";
       if (!formData.companySize) nextErrors.companySize = "Please select your company size.";
       if (!formData.industry) nextErrors.industry = "Please select your industry.";
+      if (!formData.goal) nextErrors.goal = "Please select your primary goal.";
     }
 
     if (step === 3) {
@@ -136,7 +177,7 @@ export default function BookDemoModal() {
     setIsSubmitting(true);
     await new Promise((resolve) => setTimeout(resolve, 1800));
     // eslint-disable-next-line no-console
-    console.log("Demo booked:", formData);
+    console.log("Racko Meet booked:", formData);
     setIsSubmitting(false);
     setIsSuccess(true);
   };
@@ -152,7 +193,7 @@ export default function BookDemoModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[1000] flex items-end justify-center bg-[rgba(0,0,0,0.85)] p-5 backdrop-blur-[6px] sm:items-center"
+          className="fixed inset-0 z-[1000] flex items-end justify-center overflow-y-auto overflow-x-hidden bg-[rgba(0,0,0,0.85)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-[6px] sm:items-center sm:p-5"
           onClick={closeModal}
         >
           <motion.div
@@ -160,15 +201,15 @@ export default function BookDemoModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="relative w-full max-w-[520px] overflow-visible rounded-[12px] border border-[rgba(255,255,255,0.1)] bg-[#111111] sm:rounded-[12px]"
+            className="relative flex max-h-[min(90dvh,920px)] w-full max-w-[520px] flex-col overflow-hidden rounded-[12px] border border-[rgba(255,255,255,0.1)] bg-[#111111] sm:rounded-[12px]"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.08)] bg-[#161616] px-6 py-5">
+            <div className="flex shrink-0 items-center justify-between border-b border-[rgba(255,255,255,0.08)] bg-[#161616] px-4 py-4 sm:px-6 sm:py-5">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-5 w-5 items-center justify-center rounded-[4px] bg-[#B91C1C] font-mono text-[11px] font-bold text-white">
                   R
                 </div>
-                <p className="font-sans text-[15px] font-bold text-white">Book a Demo</p>
+                <p className="font-sans text-[15px] font-bold text-white">Book a Racko Meet</p>
               </div>
               <button
                 type="button"
@@ -181,9 +222,9 @@ export default function BookDemoModal() {
             </div>
 
             {!isSuccess ? (
-              <>
-                <div className="px-4 pb-0 pt-4 sm:px-6">
-                  <div className="mb-2 flex justify-between">
+              <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                <div className="shrink-0 px-4 pb-0 pt-4 sm:px-6">
+                  <div className="mb-2 flex flex-wrap justify-between gap-x-2 gap-y-1">
                     {["01 About you", "02 Your company", "03 Pick a slot"].map((label, idx) => (
                       <span
                         key={label}
@@ -203,7 +244,7 @@ export default function BookDemoModal() {
                   </div>
                 </div>
 
-                <div className="px-4 pb-6 sm:px-6">
+                <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-y-contain px-4 pb-4 sm:px-6 sm:pb-6">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={step}
@@ -295,6 +336,41 @@ export default function BookDemoModal() {
                               options={industryOptions}
                             />
                           </div>
+
+                          <div className="mb-3.5">
+                            <label className="mb-2 block font-mono text-[9px] uppercase tracking-[0.06em] text-[#6B6B6B]">
+                              WHAT DO YOU NEED
+                            </label>
+                            <div className="flex flex-wrap gap-2">
+                              {productInterestOptions.map((opt) => {
+                                const selected = formData.productInterest.includes(opt.id);
+                                return (
+                                  <button
+                                    key={opt.id}
+                                    type="button"
+                                    onClick={() => toggleProductInterest(opt.id)}
+                                    className={`rounded-full border px-3 py-2 text-left font-mono text-[10px] font-medium transition-colors duration-150 ${
+                                      selected
+                                        ? "border-[#B91C1C] bg-[rgba(185,28,28,0.1)] text-white"
+                                        : "border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.04)] text-[#6B6B6B] hover:border-[rgba(255,255,255,0.16)]"
+                                    }`}
+                                  >
+                                    {opt.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+
+                          <CustomSelect
+                            label="Goal"
+                            value={formData.goal}
+                            onChange={(val) => setField("goal", val)}
+                            placeholder="Select goal"
+                            error={errors.goal}
+                            options={goalOptions}
+                          />
+
                           <div className="mt-2 rounded-[6px] border border-[rgba(185,28,28,0.15)] bg-[rgba(185,28,28,0.06)] px-3.5 py-2.5 font-sans text-[12px] leading-[1.6] text-[#A1A1A1]">
                             Our infrastructure specialist will review your profile before the
                             call.
@@ -396,11 +472,11 @@ export default function BookDemoModal() {
                         {isSubmitting ? (
                           <>
                             <span className="mr-2 h-4 w-4 rounded-full border-2 border-[rgba(255,255,255,0.3)] border-t-white animate-[spin_0.8s_linear_infinite]" />
-                            Booking...
+                            Scheduling...
                           </>
                         ) : (
                           <>
-                            Confirm Demo
+                            Confirm Meet
                             <ChevronRight size={14} className="ml-1.5" />
                           </>
                         )}
@@ -408,12 +484,12 @@ export default function BookDemoModal() {
                     )}
                   </div>
                 </div>
-              </>
+              </div>
             ) : (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="px-6 py-12 text-center"
+                className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden px-4 py-10 text-center sm:px-6 sm:py-12"
               >
                 <motion.div
                   initial={{ scale: 0 }}
@@ -425,11 +501,12 @@ export default function BookDemoModal() {
                   </div>
                 </motion.div>
                 <h3 className="mb-3 font-sans text-[22px] font-bold text-white">
-                  Demo request confirmed.
+                  Your Racko Meet is confirmed.
                 </h3>
-                <p className="mx-auto max-w-[320px] font-sans text-[14px] leading-[1.65] text-[#A1A1A1]">
-                  Thanks {formData.name.split(" ")[0] || "there"}. A Racko infrastructure
-                  specialist will reach out within one business day to confirm your slot.
+                <p className="mx-auto max-w-[340px] font-sans text-[14px] leading-[1.65] text-[#A1A1A1]">
+                  Thanks {formData.name.split(" ")[0] || "there"}. Racko will review your workload and
+                  recommend the right cloud path — VPS, Dedicated Cloud, Private Cloud, GPU,
+                  CloudLabs, storage, backup, or managed operations.
                 </p>
 
                 <div className="mx-auto mt-6 max-w-[360px] rounded-[8px] border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.04)] px-5 py-4 text-left">

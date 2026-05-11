@@ -1,17 +1,18 @@
-import ArchPreviewSection from "@/components/sections/ArchPreviewSection";
-import BottomCTA from "@/components/sections/BottomCTA";
-import FootprintSection from "@/components/sections/FootprintSection";
 import Hero from "@/components/sections/Hero";
-import InsightsSection from "@/components/sections/InsightsSection";
-import IndustriesTeaser from "@/components/sections/IndustriesTeaser";
-import OutcomesSection from "@/components/sections/OutcomesSection";
-import ProblemSection from "@/components/sections/ProblemSection";
-import QuoteSection from "@/components/sections/QuoteSection";
-import SecuritySection from "@/components/sections/SecuritySection";
-import SolutionsTeaser from "@/components/sections/SolutionsTeaser";
 import TrustStrip from "@/components/sections/TrustStrip";
-import WorkloadPlacementSection from "@/components/sections/WorkloadPlacementSection";
+import ProblemSection from "@/components/sections/ProblemSection";
+import FootprintSection from "@/components/sections/FootprintSection";
 import WhyRackoSection from "@/components/sections/WhyRackoSection";
+import ProductsPreview from "@/components/sections/ProductsPreview";
+import CloudLabsSection from "@/components/sections/CloudLabsSection";
+import WorkloadPlacementSection from "@/components/sections/WorkloadPlacementSection";
+import OutcomesSection from "@/components/sections/OutcomesSection";
+import IndustriesTeaser from "@/components/sections/IndustriesTeaser";
+import ArchPreviewSection from "@/components/sections/ArchPreviewSection";
+import SecuritySection from "@/components/sections/SecuritySection";
+import QuoteSection from "@/components/sections/QuoteSection";
+import InsightsSection from "@/components/sections/InsightsSection";
+import BottomCTA from "@/components/sections/BottomCTA";
 
 export const metadata = {
   title: "Racko | Infrastructure as a Solution for Enterprise Workloads",
@@ -27,7 +28,8 @@ export default function HomePage() {
       <ProblemSection />
       <FootprintSection />
       <WhyRackoSection />
-      <SolutionsTeaser bgImage="/images/solutions-bg.png" />
+      <ProductsPreview />
+      <CloudLabsSection />
       <WorkloadPlacementSection />
       <OutcomesSection bgImage="/images/outcomes-bg.png" />
       <IndustriesTeaser />

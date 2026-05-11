@@ -61,7 +61,7 @@ export default function UseCasesPage() {
   return (
     <>
       <section className="bg-[#0A0A0A] pb-20 pt-[160px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-crimson-500">
             USE CASES
           </p>
@@ -79,7 +79,7 @@ export default function UseCasesPage() {
       </section>
 
       <section className="bg-[#0E0E0E] py-20">
-        <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
           <div className="grid grid-cols-1 gap-[1px] bg-[rgba(255,255,255,0.08)] lg:grid-cols-3 xl:grid-cols-5">
             {industryCards.map((card) => (
               <Link
@@ -109,7 +109,7 @@ export default function UseCasesPage() {
       </section>
 
       <section className="bg-[#0A0A0A] py-[100px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 text-center xl:px-8">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 text-center xl:px-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-crimson-500">
             COMMON INFRASTRUCTURE LAYER
           </p>

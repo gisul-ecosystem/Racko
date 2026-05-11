@@ -47,15 +47,15 @@ export default function SecuritySection({
   }, [inView, ringControls, barControls]);
 
   return (
-    <section id={id} className="bg-bg-950 py-24">
-      <div className="mx-auto grid w-full max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-12 px-6 lg:gap-20 xl:px-8">
+    <section id={id} className="bg-bg-950 py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2 lg:gap-16 xl:gap-20 xl:px-8">
         <div>
           <p
             className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-crimson-500"
           >
             SECURITY & GOVERNANCE
           </p>
-          <h2 className="mt-3 max-w-[620px] font-sans text-[34px] font-extrabold leading-[1.1] tracking-[-0.03em] text-bg-50 md:text-[44px]">
+          <h2 className="mt-3 max-w-[620px] font-sans text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-bg-50 md:text-[44px]">
             Confidence in how infrastructure is built, run, and controlled.
           </h2>
           <p className="mb-6 mt-6 max-w-[560px] text-base font-normal leading-[1.7] text-bg-400">
@@ -128,8 +128,8 @@ export default function SecuritySection({
             </div>
           </div>
 
-          <div className="flex items-center gap-6 bg-[#111111] p-6">
-            <div className="relative h-[100px] w-[100px]">
+          <div className="flex flex-col items-stretch gap-6 bg-[#111111] p-4 sm:flex-row sm:items-center sm:p-6">
+            <div className="relative mx-auto h-[100px] w-[100px] shrink-0 sm:mx-0">
               <svg viewBox="0 0 100 100" className="h-full w-full">
                 <circle
                   cx="50"

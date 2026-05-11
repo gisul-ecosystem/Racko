@@ -115,7 +115,7 @@ export default function OutcomesSection({
         <div className="absolute bottom-0 left-0 right-0 h-[120px] bg-[linear-gradient(to_top,#0A0A0A,transparent)]" />
       </div>
 
-      <div className="relative z-[1] mx-auto w-full max-w-[1280px] px-6 py-24 md:px-16">
+      <div className="relative z-[1] mx-auto w-full max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}

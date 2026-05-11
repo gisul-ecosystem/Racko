@@ -57,7 +57,7 @@ const stagger = {
 export default function ProcessSection() {
   return (
     <section className="bg-bg-900 py-[56px] md:py-[72px] xl:py-[120px]">
-      <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -85,7 +85,7 @@ export default function ProcessSection() {
               <motion.article
                 key={step.number}
                 variants={fadeUp}
-                className="flex-1 px-0 text-center lg:px-5"
+                className="flex-1 min-w-0 px-0 text-center lg:px-5"
               >
                 <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-[8px] border border-border bg-bg-800 font-sans text-[18px] font-bold text-bg-50 transition-all duration-200 ease-out hover:-translate-y-[2px] hover:border-border-strong hover:bg-bg-700">
                   {step.number}

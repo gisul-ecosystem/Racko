@@ -12,6 +12,12 @@ export const metadata: Metadata = {
   description: "Racko builds dark enterprise infrastructure experiences for modern teams.",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{

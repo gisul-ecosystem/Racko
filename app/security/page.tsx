@@ -69,7 +69,7 @@ export default function SecurityPage() {
   return (
     <>
       <section className="bg-[#0A0A0A] pb-[100px] pt-[160px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
           <Eyebrow label="SECURITY & GOVERNANCE" />
           <h1 className="mt-4 font-sans text-[48px] font-extrabold leading-[1.02] tracking-[-0.03em] text-white md:text-[68px]">
             Policy-first.
@@ -85,7 +85,7 @@ export default function SecurityPage() {
       </section>
 
       <section className="bg-[#0E0E0E] py-[120px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
           {pillars.map((pillar, idx) => (
             <div
               key={pillar.title}
@@ -124,7 +124,7 @@ export default function SecurityPage() {
       </section>
 
       <section className="bg-[#0E0E0E] py-20">
-        <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
           <Eyebrow label="SHARED RESPONSIBILITY" />
           <h2 className="mt-4 font-sans text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white md:text-[52px]">
             What Racko owns. What you own.

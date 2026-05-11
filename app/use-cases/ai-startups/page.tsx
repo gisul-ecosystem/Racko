@@ -179,12 +179,12 @@ export default function AiStartupsUseCasesPage() {
   return (
     <>
       <section className="bg-[#0A0A0A] pb-20 pt-[140px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-crimson-500">
             AI STARTUPS
           </p>
           <h1 className="mt-5 font-sans text-[40px] font-extrabold leading-[1.04] tracking-[-0.03em] text-white md:text-[56px] lg:text-[64px]">
-            Infrastructure for AI-native companies.
+            Infrastructure for AI-native startups.
           </h1>
           <p className="mt-6 max-w-[560px] font-sans text-[18px] leading-[1.7] text-[#6B6B6B]">
             GPU training, production inference, RAG stacks, data pipelines, and
@@ -220,7 +220,7 @@ export default function AiStartupsUseCasesPage() {
             </p>
           </div>
           <Button variant="primary" href="/assessment" arrow>
-            Get Infrastructure Assessment
+            Book a Racko Meet
           </Button>
         </div>
       </section>

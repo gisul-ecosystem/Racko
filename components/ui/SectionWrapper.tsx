@@ -29,7 +29,7 @@ export default function SectionWrapper({
 }: SectionWrapperProps) {
   return (
     <section id={id} className={clsx(backgroundClasses[background], paddingClasses[paddingY], className)}>
-      <div className="mx-auto w-full max-w-[1280px] px-6 md:px-16">
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
         {children}
       </div>
     </section>

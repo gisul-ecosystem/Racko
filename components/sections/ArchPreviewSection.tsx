@@ -53,15 +53,15 @@ export default function ArchPreviewSection({
   docsHref = "/platform",
 }: ArchPreviewSectionProps) {
   return (
-    <section id={id} className="bg-bg-900 py-24">
-      <div className="mx-auto grid w-full max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-12 px-6 lg:items-start lg:gap-20 xl:px-8">
+    <section id={id} className="bg-bg-900 py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2 lg:items-start lg:gap-16 xl:gap-20 xl:px-8">
         <div>
           <p
             className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-crimson-500"
           >
             ARCHITECTURE
           </p>
-          <h2 className="mb-6 mt-3 font-sans text-[34px] font-extrabold leading-[1.1] tracking-[-0.03em] text-bg-50 md:text-[44px]">
+          <h2 className="mb-6 mt-3 font-sans text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-bg-50 md:text-[44px]">
             One governed plane. Every workload.
           </h2>
           <p className="mb-10 max-w-[520px] text-base font-normal leading-[1.7] text-bg-400">

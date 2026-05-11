@@ -28,7 +28,7 @@ type PlatformSectionProps = {
 export default function PlatformSection({ id }: PlatformSectionProps) {
   return (
     <section id={id} className="bg-bg-950 py-[56px] md:py-[72px] xl:py-[120px]">
-      <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
         <div className="mx-auto mb-20 max-w-[640px] text-center">
           <p
             className="font-mono mb-5 text-[11px] font-medium uppercase tracking-[0.1em] text-crimson-500"

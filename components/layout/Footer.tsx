@@ -2,37 +2,48 @@
 
 import Link from "next/link";
 
-const footerColumns = [
+type FooterColumn = {
+  title: string;
+  links: { label: string; href: string }[];
+  footerCta?: { label: string; href: string };
+};
+
+const footerColumns: FooterColumn[] = [
   {
-    title: "Solutions",
+    title: "Products",
     links: [
-      { label: "Bare Metal", href: "/solutions/bare-metal" },
-      { label: "VPS", href: "/solutions/vps" },
-      { label: "Private Cloud", href: "/solutions/private-cloud" },
-      { label: "GPU Infrastructure", href: "/solutions/gpu" },
-      { label: "Hybrid Cloud", href: "/solutions/hybrid" },
-      { label: "Managed Ops", href: "/solutions/managed-ops" },
+      { label: "VPS", href: "/products/vps" },
+      { label: "Cloud VPS", href: "/products/cloud-vps" },
+      { label: "Dedicated Cloud", href: "/products/dedicated-cloud" },
+      { label: "GPU Cloud", href: "/products/gpu-cloud" },
+      { label: "Private Cloud", href: "/products/private-cloud" },
+      { label: "S3 Storage", href: "/products/s3-storage" },
+      { label: "Backup Storage", href: "/products/backup-storage" },
+      { label: "Web Hosting", href: "/products/web-hosting" },
+      { label: "Managed Ops", href: "/products/managed-ops" },
     ],
+    footerCta: { label: "View all products →", href: "/products" },
+  },
+  {
+    title: "CloudLabs",
+    links: [
+      { label: "Hands-on Labs", href: "/cloudlabs#labs" },
+      { label: "Cloud Sandboxes", href: "/cloudlabs#sandboxes" },
+      { label: "Workspaces", href: "/cloudlabs#workspaces" },
+      { label: "Demo/POC", href: "/cloudlabs#demos" },
+      { label: "Events & Hackathons", href: "/cloudlabs#events" },
+      { label: "LMS Integration", href: "/cloudlabs#lms" },
+    ],
+    footerCta: { label: "Design a CloudLabs Environment →", href: "/cloudlabs" },
   },
   {
     title: "Industries",
     links: [
       { label: "EdTech", href: "/industries/edtech" },
-      { label: "AI-Native", href: "/industries/ai-native" },
-      { label: "BPO/KPO", href: "/industries/bpo-kpo" },
+      { label: "AI-Native Startups", href: "/industries/ai-startups" },
+      { label: "BPO / KPO", href: "/industries/bpo-kpo" },
       { label: "Manufacturing", href: "/industries/manufacturing" },
       { label: "Healthcare", href: "/industries/healthcare" },
-    ],
-    useCasesHref: "/use-cases",
-  },
-  {
-    title: "Migration",
-    links: [
-      { label: "Cloud to Racko", href: "/migration#cloud-to-racko" },
-      { label: "Local to Cloud", href: "/migration#local-to-cloud" },
-      { label: "Cloud to Cloud", href: "/migration#cloud-to-cloud" },
-      { label: "VM to Racko", href: "/migration#vm-to-racko" },
-      { label: "AI Workload", href: "/migration#ai-workload" },
     ],
   },
   {
@@ -48,9 +59,9 @@ const footerColumns = [
   {
     title: "Company",
     links: [
-      { label: "About", href: "/company" },
-      { label: "Partners", href: "/company#partners" },
-      { label: "Contact", href: "/company#contact" },
+      { label: "About Racko", href: "/company/about" },
+      { label: "Ecosystem Partners", href: "/company/partners" },
+      { label: "Contact", href: "/company/contact" },
     ],
   },
 ];
@@ -60,9 +71,9 @@ const socialItems = ["in", "tw", "gh"];
 export default function Footer() {
   return (
     <footer className="border-t border-[rgba(255,255,255,0.08)] bg-bg-900 pb-10 pt-20">
-      <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[220px_repeat(5,minmax(0,1fr))]">
-          <div>
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div className="grid min-w-0 gap-10 md:grid-cols-2 lg:grid-cols-[220px_repeat(5,minmax(0,1fr))]">
+          <div className="min-w-0">
             <Link href="/" className="inline-flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -98,7 +109,7 @@ export default function Footer() {
           </div>
 
           {footerColumns.map((column) => (
-            <div key={column.title}>
+            <div key={column.title} className="min-w-0">
               <p className="mb-5 font-sans text-xs font-bold uppercase tracking-[0.06em] text-white">
                 {column.title}
               </p>
@@ -114,12 +125,12 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
-              {column.useCasesHref ? (
+              {column.footerCta ? (
                 <Link
-                  href={column.useCasesHref}
+                  href={column.footerCta.href}
                   className="mt-4 inline-flex font-mono text-[10px] uppercase tracking-[0.06em] text-[#B91C1C] no-underline transition-colors duration-150 hover:text-[#DC2626]"
                 >
-                  Use Cases →
+                  {column.footerCta.label}
                 </Link>
               ) : null}
             </div>

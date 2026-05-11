@@ -70,10 +70,10 @@ const managedOps = [
 export default function PlatformPage() {
   return (
     <>
-      <section className="bg-[#0A0A0A] pb-[100px] pt-[160px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+      <section className="bg-[#0A0A0A] pb-16 pt-[120px] sm:pb-20 sm:pt-[140px] lg:pb-[100px] lg:pt-[160px]">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
           <Eyebrow label="PLATFORM" />
-          <h1 className="mt-4 font-sans text-[48px] font-extrabold leading-[1.02] tracking-[-0.03em] text-white md:text-[72px]">
+          <h1 className="mt-4 font-sans text-[clamp(2rem,8vw,4.5rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-white md:text-[72px]">
             One operating model.
             <br />
             Every environment.
@@ -87,12 +87,12 @@ export default function PlatformPage() {
       </section>
 
       <section className="bg-[#0E0E0E] py-[120px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
           <div className="grid gap-[1px] bg-[rgba(255,255,255,0.08)] lg:grid-cols-3">
             {environmentPillars.map((pillar) => (
               <article
                 key={pillar.title}
-                className="border border-[rgba(255,255,255,0.08)] bg-[#1A1A1A] px-10 py-12"
+                className="min-w-0 border border-[rgba(255,255,255,0.08)] bg-[#1A1A1A] px-5 py-10 sm:px-8 sm:py-12 lg:px-10"
               >
                 <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-crimson-500">
                   {pillar.label}
@@ -124,8 +124,8 @@ export default function PlatformPage() {
       </section>
 
       <section className="bg-[#0A0A0A] py-[120px]">
-        <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-14 px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:px-8">
-          <div>
+        <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-10 px-4 sm:gap-14 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:px-8">
+          <div className="min-w-0">
             <Eyebrow label="MANAGED OPS" />
             <h2 className="mt-4 max-w-[700px] font-sans text-[38px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white md:text-[52px]">
               The operational layer your team shouldn&apos;t have to own.
@@ -136,7 +136,7 @@ export default function PlatformPage() {
               and lifecycle management — handled.
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
             {managedOps.map((item) => (
               <article
                 key={item.label}
@@ -158,7 +158,7 @@ export default function PlatformPage() {
 
       <ArchPreviewSection id="architecture" docsHref="/platform#architecture" />
 
-      <section className="border-y border-[rgba(255,255,255,0.08)] bg-[#1A1A1A] px-6 py-7 xl:px-16">
+      <section className="border-y border-[rgba(255,255,255,0.08)] bg-[#1A1A1A] px-4 py-6 sm:px-6 sm:py-7 xl:px-10">
         <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#3D3D3D]">
             AUTHORIZED CLOUD PARTNERS

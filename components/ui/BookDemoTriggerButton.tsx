@@ -15,7 +15,7 @@ export default function BookDemoTriggerButton({
   size = "md",
   variant = "primary",
   className,
-  children = "Book a Demo",
+  children = "Book a Racko Meet",
 }: BookDemoTriggerButtonProps) {
   const { openModal } = useDemoModal();
 

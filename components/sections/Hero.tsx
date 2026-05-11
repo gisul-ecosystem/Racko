@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { HeroProps } from "@/types";
 import Button from "@/components/ui/Button";
@@ -13,8 +13,58 @@ const tabs: { id: TabId; label: string }[] = [
   { id: "monitor", label: "MONITOR" },
 ];
 
+const capabilityItems = [
+  "VPS",
+  "Cloud VPS",
+  "Dedicated Cloud",
+  "GPU Cloud",
+  "CloudLabs",
+  "S3 Storage",
+  "Backup Storage",
+  "Managed Ops",
+  "24/7 Support",
+] as const;
+
+const capabilityPillBase: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  padding: "4px 12px",
+  borderRadius: "4px",
+  fontFamily: "var(--font-geist-mono)",
+  fontSize: "10px",
+  fontWeight: "500",
+  letterSpacing: "0.06em",
+  whiteSpace: "nowrap",
+  transition: "all 150ms",
+};
+
+function capabilityPillStyle(item: string): CSSProperties {
+  if (item === "CloudLabs") {
+    return {
+      ...capabilityPillBase,
+      background: "rgba(185,28,28,0.12)",
+      border: "1px solid rgba(185,28,28,0.3)",
+      color: "#FFFFFF",
+    };
+  }
+  if (item === "GPU Cloud") {
+    return {
+      ...capabilityPillBase,
+      background: "rgba(185,28,28,0.08)",
+      border: "1px solid rgba(185,28,28,0.2)",
+      color: "rgba(255,255,255,0.85)",
+    };
+  }
+  return {
+    ...capabilityPillBase,
+    background: "rgba(255,255,255,0.06)",
+    border: "1px solid rgba(255,255,255,0.12)",
+    color: "rgba(255,255,255,0.7)",
+  };
+}
+
 const assessLines = [
-  { type: "command", text: "racko assess --workload prod-database" },
+  { type: "command", text: "racko assess --workload prod-database --cloud-fit" },
   { type: "spacer", text: "" },
   { type: "muted", text: "Analysing workload profile................" },
   { type: "muted", text: "Checking data sensitivity requirements..." },
@@ -104,7 +154,7 @@ export default function Hero({ bgImage }: HeroProps) {
   };
 
   return (
-    <section className="relative flex min-h-[100svh] w-full flex-col overflow-x-hidden overflow-y-visible border-b border-[rgba(255,255,255,0.06)] bg-[#0E0E0E] pt-[68px]">
+    <section className="relative flex min-h-[100svh] w-full min-w-0 flex-col overflow-x-hidden overflow-y-visible border-b border-[rgba(255,255,255,0.06)] bg-[#0E0E0E] pt-[68px]">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[68px] z-0">
         {bgImage ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -135,12 +185,12 @@ export default function Hero({ bgImage }: HeroProps) {
       </div>
 
       <div className="relative z-[1] flex min-h-0 flex-1 flex-col">
-        <div className="mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col justify-start gap-3 px-6 pb-10 pt-6 xl:px-10">
+        <div className="mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col justify-start gap-3 px-4 pb-8 pt-4 sm:px-6 sm:pb-10 sm:pt-6 xl:px-10">
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.5 }}
-            className="relative w-full shrink-0 overflow-hidden rounded-lg border border-[rgba(255,255,255,0.1)] bg-[rgba(10,10,10,0.82)] shadow-[0_0_30px_rgba(185,28,28,0.08)] backdrop-blur-[12px] md:w-[420px]"
+            className="relative w-full max-w-[420px] shrink-0 overflow-hidden rounded-lg border border-[rgba(255,255,255,0.1)] bg-[rgba(10,10,10,0.82)] shadow-[0_0_30px_rgba(185,28,28,0.08)] backdrop-blur-[12px] sm:max-w-none md:w-[420px]"
           >
             <div className="pointer-events-none absolute right-0 top-0 h-10 w-10 border-r border-t border-[rgba(185,28,28,0.65)]" />
             <div className="flex h-10 items-center justify-between border-b border-[rgba(255,255,255,0.08)] px-4">
@@ -150,7 +200,7 @@ export default function Hero({ bgImage }: HeroProps) {
                     key={t.id}
                     type="button"
                     onClick={() => setActiveTab(t.id)}
-                    className={`flex h-10 cursor-pointer items-center border-0 border-b-2 bg-transparent px-[14px] font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-[color,border-color] duration-150 ${
+                    className={`flex h-10 cursor-pointer items-center border-0 border-b-2 bg-transparent px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] transition-[color,border-color] duration-150 sm:px-[14px] sm:text-[11px] sm:tracking-[0.08em] ${
                       activeTab === t.id
                         ? "border-b-2 border-[#B91C1C] text-[#B91C1C]"
                         : "border-b-2 border-transparent text-[#6B6B6B] hover:text-[#A1A1A1]"
@@ -179,7 +229,7 @@ export default function Hero({ bgImage }: HeroProps) {
                     animate="animate"
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.18, ease: "easeOut" }}
-                    className="flex flex-col gap-0.5 font-mono text-[11px] leading-[1.65] md:text-xs md:leading-[1.8]"
+                    className="flex flex-col gap-0.5 overflow-x-auto font-mono text-[11px] leading-[1.65] md:text-xs md:leading-[1.8]"
                   >
                     {assessLines.map((line, idx) => (
                       <motion.div
@@ -220,7 +270,7 @@ export default function Hero({ bgImage }: HeroProps) {
                 )}
                 {activeTab === "deploy" && (
                   <motion.div key="deploy" {...tabTransition}>
-                    <div className="mb-3 flex gap-2">
+                    <div className="mb-3 flex flex-wrap gap-2">
                       <span className="rounded-[3px] border border-[rgba(185,28,28,0.3)] bg-[rgba(185,28,28,0.12)] px-2.5 py-[3px] font-mono text-[10px] text-[#B91C1C]">
                         BARE METAL · MUMBAI
                       </span>
@@ -292,18 +342,18 @@ export default function Hero({ bgImage }: HeroProps) {
                       {monitorEvents.map((event) => (
                         <div
                           key={event.text}
-                          className="flex items-center justify-between border-b border-[rgba(255,255,255,0.04)] py-2"
+                          className="flex min-w-0 items-center justify-between gap-2 border-b border-[rgba(255,255,255,0.04)] py-2"
                         >
-                          <div className="flex items-center gap-2">
+                          <div className="flex min-w-0 flex-1 items-center gap-2">
                             <span
-                              className="h-[5px] w-[5px] rounded-full"
+                              className="h-[5px] w-[5px] shrink-0 rounded-full"
                               style={{ backgroundColor: event.color }}
                             />
-                            <span className="font-mono text-[10px] text-[#A1A1A1]">
+                            <span className="min-w-0 break-words font-mono text-[10px] text-[#A1A1A1]">
                               {event.text}
                             </span>
                           </div>
-                          <span className="font-mono text-[9px] text-[#3D3D3D]">
+                          <span className="shrink-0 font-mono text-[9px] text-[#3D3D3D]">
                             {event.time}
                           </span>
                         </div>
@@ -330,35 +380,69 @@ export default function Hero({ bgImage }: HeroProps) {
                 transition={{ duration: 0.55, ease: "easeOut" as const, delay: 0 }}
                 className="font-sans text-[clamp(44px,5vw,64px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-white"
               >
-                The Right Infrastructure
+                Racko Cloud Infrastructure
                 <br />
-                <span className="text-[#B91C1C]">For Every Workload.</span>
+                <span className="text-[#B91C1C]">Is Your Solution</span>
               </motion.h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: "easeOut" as const, delay: 0.12 }}
-                className="mt-3 max-w-[520px] font-sans text-[16px] font-normal leading-[1.65] text-[#6B6B6B] md:mt-4"
+                className="mt-3 max-w-[640px] font-sans text-[15px] font-normal leading-[1.65] text-[#6B6B6B] sm:mt-4 sm:max-w-[720px] sm:text-[16px]"
               >
-                Enterprises use Racko to run stable, sensitive, AI, latency-critical,
-                and cost-predictable workloads with bare metal, VPS, private cloud,
-                GPU-ready infrastructure, hybrid cloud migration, and managed
-                operations.
+                Racko delivers VPS, Cloud VPS, Dedicated Servers, Dedicated Cloud,
+                Private Cloud, GPU Cloud, CloudLabs, S3-compatible storage, backup
+                storage, and managed cloud operations — built for enterprises and
+                high-growth teams that need performance, control, and predictable
+                economics.
               </motion.p>
 
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: "easeOut" as const, delay: 0.22 }}
-                className="mt-4 flex flex-wrap gap-2.5 md:mt-5 md:gap-3"
+                className="mt-4 flex w-full min-w-0 flex-col gap-2.5 sm:flex-row sm:flex-wrap md:mt-5 md:gap-3"
               >
-                <Button type="button" variant="primary" size="md" arrow href="/assessment">
-                  Get Infrastructure Assessment
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="md"
+                  arrow
+                  href="/assessment"
+                  className="w-full justify-center sm:w-auto"
+                >
+                  Book a Racko Meet
                 </Button>
-                <Button type="button" variant="secondary" size="md" href="/platform">
-                  Explore Racko Platform
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="md"
+                  href="/products"
+                  className="w-full justify-center rounded-[5px] border !border-white bg-transparent px-7 py-[11px] font-sans text-[14px] text-[#A1A1A1] transition-colors hover:bg-[rgba(255,255,255,0.06)] hover:text-white sm:w-auto"
+                >
+                  Explore Racko Products
                 </Button>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, ease: "easeOut" as const, delay: 0.28 }}
+                className="mt-5 flex w-full min-w-0 max-w-full flex-nowrap items-center gap-[6px] overflow-x-auto overscroll-x-contain pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                aria-label="Product capabilities available on Racko"
+              >
+                <span
+                  className="shrink-0 whitespace-nowrap font-mono text-[9px] text-[#3D3D3D]"
+                  style={{ marginRight: 8 }}
+                >
+                  AVAILABLE ON RACKO:
+                </span>
+                {capabilityItems.map((item) => (
+                  <span key={item} style={capabilityPillStyle(item)}>
+                    {item}
+                  </span>
+                ))}
               </motion.div>
             </div>
           </div>

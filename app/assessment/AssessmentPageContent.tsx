@@ -44,7 +44,7 @@ const roleOptions = [
 
 const industryOptions = [
   "EdTech",
-  "AI-Native / AI Startup",
+  "AI-Native Startups",
   "BPO / KPO / Voice AI",
   "Manufacturing / Industrial",
   "Healthcare",
@@ -93,7 +93,7 @@ export default function AssessmentPageContent() {
     if (!form.consent || isSubmitting) return;
 
     setIsSubmitting(true);
-    console.log("Assessment request form data:", form);
+    console.log("Racko Meet request form data:", form);
 
     window.setTimeout(() => {
       setIsSubmitting(false);
@@ -103,10 +103,10 @@ export default function AssessmentPageContent() {
 
   return (
     <main className="min-h-screen bg-[#0A0A0A]">
-      <div className="mx-auto grid w-full max-w-[1200px] items-start gap-12 px-6 py-[80px] md:gap-16 md:px-10 md:py-[110px] lg:grid-cols-2 lg:gap-[100px] lg:px-16 lg:py-[120px]">
+      <div className="mx-auto grid w-full max-w-[1200px] min-w-0 items-start gap-10 px-4 py-16 sm:gap-12 sm:px-6 sm:py-20 md:gap-16 md:py-24 lg:grid-cols-2 lg:gap-[100px] lg:px-8 lg:py-[120px]">
         <section>
           <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-crimson-500">
-            INFRASTRUCTURE ASSESSMENT
+            BOOK A RACKO MEET
           </p>
           <h1 className="mt-5 font-sans text-[38px] font-extrabold leading-[1.1] text-white md:text-[48px]">
             Tell us about one
@@ -114,7 +114,7 @@ export default function AssessmentPageContent() {
             priority workload.
           </h1>
           <p className="mt-6 font-sans text-[16px] font-normal leading-[1.7] text-[#6B6B6B]">
-            Racko will assess your current infrastructure, define the right
+            Racko will review your current infrastructure, define the right
             target model — local, private, cloud, hybrid, or AI-ready — and
             build a phased path to migration, deployment, and managed
             operations.
@@ -136,7 +136,7 @@ export default function AssessmentPageContent() {
                 },
                 {
                   title: "We build a phased plan",
-                  desc: "Assessment, architecture, migration path, and managed operations model — scoped and costed.",
+                  desc: "Architecture review, migration path, and managed operations model — scoped and costed.",
                 },
               ].map((step, idx) => (
                 <div key={step.title} className="flex gap-4">
@@ -186,7 +186,7 @@ export default function AssessmentPageContent() {
                 />
               </svg>
               <h2 className="mt-5 font-sans text-[24px] font-bold text-white">
-                Assessment request received.
+                Meet request received.
               </h2>
               <p className="mt-3 max-w-[440px] font-sans text-[15px] leading-[1.7] text-[#6B6B6B]">
                 Thanks. Racko will review your workload and recommend the right
@@ -203,7 +203,7 @@ export default function AssessmentPageContent() {
           ) : (
             <form onSubmit={handleSubmit}>
               <h2 className="mb-8 font-sans text-[18px] font-bold text-white">
-                Get your infrastructure assessment
+                Book a Racko Meet
               </h2>
 
               <div className="mb-5 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -395,8 +395,8 @@ export default function AssessmentPageContent() {
                   required
                 />
                 <span className="font-sans text-[12px] leading-[1.5] text-[#6B6B6B]">
-                  I agree to Racko contacting me about this infrastructure
-                  assessment. No spam — just infrastructure.
+                  I agree to Racko contacting me about this Racko Meet request.
+                  No spam — just infrastructure.
                 </span>
               </label>
 
@@ -409,7 +409,7 @@ export default function AssessmentPageContent() {
                     : "bg-crimson-500 hover:bg-crimson-400"
                 }`}
               >
-                {isSubmitting ? "SUBMITTING..." : "SUBMIT ASSESSMENT REQUEST"}
+                {isSubmitting ? "SUBMITTING..." : "SUBMIT MEET REQUEST"}
               </button>
             </form>
           )}

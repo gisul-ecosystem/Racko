@@ -29,7 +29,7 @@ type SolutionsSectionProps = {
 export default function SolutionsSection({ id }: SolutionsSectionProps) {
   return (
     <section id={id} className="bg-bg-900 py-[56px] md:py-[72px] xl:py-[120px]">
-      <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -38,7 +38,7 @@ export default function SolutionsSection({ id }: SolutionsSectionProps) {
           className="mx-auto mb-12 max-w-[560px] text-center"
         >
           <Eyebrow label="Solutions" centered />
-          <h2 className="font-sans text-[34px] font-extrabold leading-[1.08] tracking-[-0.03em] text-bg-50 md:text-[46px]">
+          <h2 className="font-sans text-[clamp(1.5rem,5vw,2.875rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-bg-50 md:text-[46px]">
             Find your problem. Map your path.
           </h2>
           <p className="mt-4 text-base font-normal leading-[1.7] text-bg-400">
@@ -58,7 +58,7 @@ export default function SolutionsSection({ id }: SolutionsSectionProps) {
             <motion.article
               key={solution.title}
               variants={fadeUp}
-              className="group rounded-[8px] border border-border bg-bg-800/70 px-6 py-7 transition-all duration-200 ease-out hover:-translate-y-[2px] hover:border-border-strong hover:bg-bg-700"
+                className="group min-w-0 rounded-[8px] border border-border bg-bg-800/70 px-6 py-7 transition-all duration-200 ease-out hover:-translate-y-[2px] hover:border-border-strong hover:bg-bg-700"
             >
               <div className="text-xl">{solution.icon}</div>
               <h3 className="mt-4 font-sans text-[20px] font-semibold text-bg-50">

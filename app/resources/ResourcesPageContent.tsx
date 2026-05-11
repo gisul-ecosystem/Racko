@@ -152,7 +152,7 @@ export default function ResourcesPageContent() {
   return (
     <>
       <section className="bg-[#0A0A0A] pb-20 pt-[140px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
           <Eyebrow label="RESOURCES" />
           <h1 className="mt-4 font-sans text-[42px] font-extrabold leading-[1.06] tracking-[-0.03em] text-white md:text-[64px]">
             Infrastructure intelligence
@@ -167,7 +167,7 @@ export default function ResourcesPageContent() {
         </div>
       </section>
 
-      <section className="sticky top-[68px] z-10 border-y border-[rgba(255,255,255,0.08)] bg-[#0E0E0E] px-6 py-5 xl:px-16">
+      <section className="sticky top-[68px] z-10 border-y border-[rgba(255,255,255,0.1)] bg-[#111111] px-6 py-5 xl:px-16">
         <div className="mx-auto flex w-full max-w-[1280px] flex-wrap gap-2">
           {FILTERS.map((filter) => {
             const isActive = activeFilter === filter;
@@ -179,7 +179,7 @@ export default function ResourcesPageContent() {
                 className={`rounded-[3px] border px-4 py-[7px] font-mono text-[10px] transition-colors duration-150 ${
                   isActive
                     ? "border-[#B91C1C] bg-[#B91C1C] text-white"
-                    : "border-[rgba(255,255,255,0.1)] bg-transparent text-[#6B6B6B] hover:text-white"
+                    : "border-[rgba(255,255,255,0.16)] bg-[rgba(255,255,255,0.03)] text-[#A1A1A1] hover:border-[rgba(255,255,255,0.28)] hover:text-white"
                 }`}
               >
                 {filter}
@@ -190,7 +190,7 @@ export default function ResourcesPageContent() {
       </section>
 
       <section className="bg-[#0E0E0E] pb-[120px] pt-16">
-        <div className="mx-auto w-full max-w-[1280px] px-6 xl:px-8">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
           <motion.div
             layout
             className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4"
@@ -204,7 +204,7 @@ export default function ResourcesPageContent() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.2 }}
-                  className="cursor-pointer rounded-[4px] border border-[rgba(255,255,255,0.08)] bg-[#1A1A1A] px-6 py-7 transition-all duration-200 ease-out hover:-translate-y-[2px] hover:border-[rgba(255,255,255,0.14)] hover:bg-[#242424]"
+                  className="cursor-pointer rounded-[6px] border border-[rgba(255,255,255,0.14)] bg-[#202020] px-6 py-7 shadow-[0_10px_28px_rgba(0,0,0,0.35)] transition-all duration-200 ease-out hover:-translate-y-[2px] hover:border-[rgba(255,255,255,0.24)] hover:bg-[#262626]"
                 >
                   <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-crimson-500">
                     {card.type}
@@ -212,7 +212,7 @@ export default function ResourcesPageContent() {
                   <h3 className="mt-3 font-sans text-[16px] font-bold leading-[1.3] text-white">
                     {card.title}
                   </h3>
-                  <p className="mt-2.5 text-[13px] leading-[1.6] text-[#6B6B6B]">
+                  <p className="mt-2.5 text-[13px] leading-[1.6] text-[#A1A1A1]">
                     {card.desc}
                   </p>
 
@@ -220,15 +220,15 @@ export default function ResourcesPageContent() {
                     {card.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-[2px] border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.04)] px-2 py-[3px] font-mono text-[9px] text-[#3D3D3D]"
+                        className="rounded-[3px] border border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.05)] px-2 py-[3px] font-mono text-[9px] text-[#8A8A8A]"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-[rgba(255,255,255,0.06)] pt-4">
-                    <span className="font-mono text-[10px] text-[#3D3D3D]">
+                  <div className="mt-5 flex items-center justify-between border-t border-[rgba(255,255,255,0.1)] pt-4">
+                    <span className="font-mono text-[10px] text-[#8A8A8A]">
                       {card.readTime}
                     </span>
                     <span className="font-mono text-[11px] text-crimson-500 transition-colors duration-150 hover:text-crimson-400">

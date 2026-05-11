@@ -1,54 +1,75 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 
 const problems = [
   {
     number: "01",
-    title: "Cost Pressure",
+    title: "Cost Volatility",
     description:
-      "Cloud bills are rising unpredictably. Stable workloads running on rented infrastructure have no cost ceiling — and no exit plan.",
+      "Cloud bills spike unpredictably. Stable workloads on rented compute have no cost ceiling — and no exit.",
   },
   {
     number: "02",
-    title: "Governance Risk",
+    title: "Idle Resources",
     description:
-      "Data placement, access discipline, and audit readiness are no longer IT concerns. They are board-level risk items.",
+      "Over-provisioned compute, unused storage, and forgotten lab environments drain cloud budgets silently.",
   },
   {
     number: "03",
-    title: "AI Readiness",
+    title: "Storage Growth",
     description:
-      "GPU access, inference economics, and AI environment management are unsolved for most enterprise IT teams.",
+      "Data, backups, media, and logs compound fast. Without governance, storage spend becomes uncontrollable.",
   },
   {
     number: "04",
-    title: "Migration Complexity",
+    title: "GPU Availability",
     description:
-      "Moving workloads — in any direction — requires workload assessment, architecture decisions, and operational continuity. Most teams lack the expertise to do this safely.",
+      "AI and ML workloads need GPU-backed environments. Most cloud models make this expensive or unpredictable.",
   },
   {
     number: "05",
-    title: "Performance & Latency",
+    title: "Backup & DR Gaps",
     description:
-      "Workloads closer to operations — factories, hospitals, contact centres — need infrastructure that public cloud regions cannot economically deliver.",
+      "Most teams discover backup failures during recovery. DR planning is treated as optional until it isn't.",
   },
   {
     number: "06",
-    title: "Operational Control",
+    title: "Fragmented Access Control",
     description:
-      "Generic VM providers give capacity. They do not give managed operations, governance, backup, DR, or lifecycle support. That gap is carried by internal teams.",
+      "Multiple environments, multiple vendors, and multiple teams create access blind spots and audit failures.",
+  },
+  {
+    number: "07",
+    title: "Weak Workload Visibility",
+    description:
+      "Without usage intelligence, teams can't see what's running, what's idle, what's at risk, or what costs more.",
+  },
+  {
+    number: "08",
+    title: "Manual Environment Setup",
+    description:
+      "Lab, demo, and POC environments are built manually, inconsistently, and never cleaned up systematically.",
+  },
+  {
+    number: "09",
+    title: "Lab & Demo Sprawl",
+    description:
+      "Training labs, sandboxes, and pilot environments multiply without lifecycle control or cost guardrails.",
+  },
+  {
+    number: "10",
+    title: "Vendor Accountability Gaps",
+    description:
+      "Generic hosting providers give capacity. They don't give managed operations, backup, DR, or lifecycle support.",
   },
 ];
 
 export default function ProblemSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-120px" });
-
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[#0A0A0A] py-24">
+    <section className="relative overflow-hidden bg-[#0A0A0A] py-16 sm:py-20 lg:py-24">
       <div
         className="pointer-events-none absolute inset-0 z-0"
         style={{
@@ -86,7 +107,7 @@ export default function ProblemSection() {
         />
       </svg>
 
-      <div className="relative z-[1] mx-auto w-full max-w-[1280px] px-6 lg:px-16">
+      <div className="relative z-[1] mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -103,60 +124,59 @@ export default function ProblemSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mt-3 text-center font-sans text-[clamp(36px,4.5vw,60px)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white"
         >
-          Infrastructure is now a
+          Cloud is now a board-level cost, control,
           <br />
-          board-level business decision.
+          and continuity decision.
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mx-auto mt-5 max-w-[680px] text-center font-sans text-[17px] leading-[1.65] text-[#6B6B6B]"
+          className="mx-auto mt-5 max-w-[760px] text-center font-sans text-[15px] leading-[1.65] text-[#6B6B6B] sm:text-[16px] md:text-[17px]"
         >
-          Enterprises are no longer asking only whether to move to cloud. They are asking
-          which workloads should run where — and how to control cost, governance,
-          performance, and operational risk.
+          Enterprises and digital-first teams are no longer asking only where to host workloads.
+          They are asking which workloads need VPS, Dedicated Cloud, Private Cloud, GPU Cloud,
+          CloudLabs, storage, backup, or managed operations — and how to keep cost, access, uptime,
+          lifecycle, and environment sprawl under control.
         </motion.p>
       </div>
 
-      <div className="relative z-[1] mx-auto mt-[72px] w-full max-w-[1280px] px-6 lg:px-16">
-        <div className="grid grid-cols-1 gap-[1px] overflow-hidden rounded-[10px] border border-[rgba(185,28,28,0.2)] bg-[rgba(185,28,28,0.15)] sm:grid-cols-2 lg:grid-cols-3">
+      <div className="relative z-[1] mx-auto mt-12 w-full max-w-[1280px] px-4 sm:mt-16 sm:px-6 lg:mt-[72px] lg:px-8">
+        <div className="grid grid-cols-1 gap-[1px] overflow-hidden rounded-[10px] border border-[rgba(185,28,28,0.2)] bg-[rgba(185,28,28,0.15)] md:grid-cols-2 lg:grid-cols-5">
           {problems.map((card, index) => (
             <ProblemCard key={card.number} card={card} index={index} />
           ))}
         </div>
       </div>
 
-      <div className="relative z-[1] mx-auto mt-[72px] w-full max-w-[1280px] px-6 text-center lg:px-16">
+      <div className="relative z-[1] mx-auto mt-12 w-full max-w-[1280px] px-4 text-center sm:mt-16 sm:px-6 lg:mt-[72px] lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3, duration: 0.6 }}
         >
-          <p className="font-sans text-[clamp(28px,3vw,40px)] font-extrabold text-white">
-            Racko answers all six —
-          </p>
-          <p className="font-sans text-[clamp(28px,3vw,40px)] font-extrabold text-[rgba(255,255,255,0.35)]">
-            with one infrastructure partner.
+          <p className="mx-auto max-w-[920px] font-sans text-[clamp(22px,3.2vw,40px)] font-extrabold leading-[1.25] tracking-[-0.02em] text-white">
+            Racko addresses all ten —{" "}
+            <span className="text-[rgba(255,255,255,0.38)]">with one accountable cloud partner.</span>
           </p>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.5, duration: 0.4 }}
-            className="mt-7 flex flex-wrap justify-center gap-3"
+            className="mt-7 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center"
           >
             <Link
               href="/assessment"
-              className="inline-flex rounded-[5px] bg-[#B91C1C] px-7 py-[11px] font-sans text-[13px] font-medium text-white transition-all duration-150 hover:-translate-y-[1px] hover:bg-[#DC2626]"
+              className="inline-flex w-full items-center justify-center rounded-[5px] bg-[#B91C1C] px-5 py-[11px] font-sans text-[13px] font-medium text-white transition-all duration-150 hover:-translate-y-[1px] hover:bg-[#DC2626] sm:w-auto sm:px-7"
             >
-              Get Infrastructure Assessment →
+              Book a Racko Meet →
             </Link>
             <Link
               href="#platform"
-              className="inline-flex rounded-[5px] border border-[rgba(255,255,255,0.2)] bg-transparent px-7 py-[11px] font-sans text-[13px] font-medium text-white transition-all duration-150 hover:bg-[rgba(255,255,255,0.04)]"
+              className="inline-flex w-full items-center justify-center rounded-[5px] border border-[rgba(255,255,255,0.2)] bg-transparent px-5 py-[11px] font-sans text-[13px] font-medium text-white transition-all duration-150 hover:bg-[rgba(255,255,255,0.04)] sm:w-auto sm:px-7"
             >
               See how it works
             </Link>
@@ -192,7 +212,7 @@ function ProblemCard({
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative cursor-default overflow-hidden bg-[#111111] px-8 py-9 transition-colors duration-200 hover:bg-[#161616]"
+      className="group relative cursor-default overflow-hidden bg-[#111111] px-4 py-6 transition-colors duration-200 hover:bg-[#161616] sm:px-5 sm:py-7 lg:px-4 lg:py-6 xl:px-6 xl:py-8"
     >
       <span className="absolute left-0 right-0 top-0 h-[2px] bg-[linear-gradient(90deg,transparent,#B91C1C,transparent)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       <AnimatePresence>
@@ -222,8 +242,10 @@ function ProblemCard({
         transition={{ duration: 0.4, delay: 0.2 + index * 0.08 }}
         className="mb-4 mt-[14px] h-[2px] w-7 bg-[#B91C1C]"
       />
-      <h3 className="relative z-[1] font-sans text-[18px] font-bold text-white">{card.title}</h3>
-      <p className="relative z-[1] mt-2.5 font-sans text-[13px] leading-[1.65] text-[#6B6B6B]">
+      <h3 className="relative z-[1] font-sans text-[17px] font-bold leading-tight text-white lg:text-[15px] xl:text-[17px]">
+        {card.title}
+      </h3>
+      <p className="relative z-[1] mt-2.5 font-sans text-[12px] leading-[1.65] text-[#6B6B6B] lg:text-[11px] lg:leading-[1.6] xl:text-[13px] xl:leading-[1.65]">
         {card.description}
       </p>
     </motion.div>

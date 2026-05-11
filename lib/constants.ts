@@ -1,9 +1,10 @@
 import type { InsightCard, NavItem, SolutionCard } from "@/types";
 
 export const NAV_LINKS: NavItem[] = [
+  { label: "Products", href: "/products", hasDropdown: false },
+  { label: "CloudLabs", href: "/cloudlabs", hasDropdown: false },
   { label: "Solutions", href: "/solutions", hasDropdown: false },
   { label: "Industries", href: "/industries", hasDropdown: true },
-  { label: "Migration", href: "/migration", hasDropdown: false },
   { label: "Platform", href: "/platform", hasDropdown: false },
   { label: "Resources", href: "/resources", hasDropdown: false },
   { label: "Company", href: "/company", hasDropdown: true },
