@@ -3,21 +3,19 @@
 import { useState } from "react";
 
 const trustedLogos = [
-  { label: "SIGMOID", className: "text-[13px] font-bold tracking-[0.05em]" },
-  { label: "DS Dassault Systèmes", className: "text-[12px] font-semibold" },
-  { label: "SUTHERLAND", className: "text-[13px] font-bold uppercase tracking-[0.08em]" },
-  { label: "STRAIVE", className: "text-[13px] font-semibold" },
-  { label: "UNext", className: "text-[16px] font-extrabold" },
-  { label: "Gray Matter", className: "text-[12px] font-semibold" },
-  { label: "AU Small Finance Bank", className: "text-[11px] font-semibold" },
-  { label: "SCHNEIDER ELECTRIC", className: "text-[12px] font-bold" },
-  { label: "EDFORCE", className: "text-[13px] font-bold" },
-  { label: "STALWART", className: "text-[12px] font-bold uppercase tracking-[0.1em]" },
-  { label: "StartiformAI", className: "text-[12px] font-semibold" },
-  { label: "SpringPeople", className: "text-[12px] font-semibold" },
-  { label: "MedResearch", className: "text-[12px] font-semibold" },
-  { label: "TeamLease Digital", className: "text-[11px] font-semibold" },
-  { label: "WEBYNE", className: "text-[13px] font-bold" },
+  { src: "/images/logos/sigmoid.png", alt: "Sigmoid" },
+  { src: "/images/logos/dassault.png", alt: "Dassault Systèmes" },
+  { src: "/images/logos/sutherland.png", alt: "Sutherland" },
+  { src: "/images/logos/stravie.png", alt: "Straive" },
+  { src: "/images/logos/unext.png", alt: "UNext" },
+  { src: "/images/logos/schneider.png", alt: "Schneider Electric" },
+  { src: "/images/logos/edforce.png", alt: "Edforce" },
+  { src: "/images/logos/stalwart.png", alt: "Stalwart" },
+  { src: "/images/logos/startiformai.png", alt: "StartiformAI" },
+  { src: "/images/logos/springpeople.png", alt: "SpringPeople" },
+  { src: "/images/logos/teamlease.png", alt: "TeamLease Digital" },
+  { src: "/images/logos/fermion.png", alt: "Fermion" },
+  { src: "/images/logos/webyne.png", alt: "Webyne" },
 ] as const;
 
 type EcosystemPartner = {
@@ -48,8 +46,8 @@ export default function TrustStrip() {
   return (
     <section className="border-b border-t border-[rgba(255,255,255,0.08)] bg-[#161616]">
       <div className="mx-auto w-full max-w-[1600px]">
-        <div className="flex items-center border-b border-[rgba(255,255,255,0.06)] py-5 md:py-5">
-          <div className="sticky left-0 z-10 hidden shrink-0 whitespace-nowrap bg-[#161616] px-12 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D] md:block">
+        <div className="flex items-center border-b border-[rgba(255,255,255,0.06)] py-4">
+          <div className="sticky left-0 z-10 hidden shrink-0 whitespace-nowrap bg-[#161616] px-12 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6B6B] md:block">
             TRUSTED BY ENTERPRISES AT
           </div>
 
@@ -64,25 +62,20 @@ export default function TrustStrip() {
             onMouseLeave={() => setPausedTrust(false)}
           >
             <div
-              className="marqueeTrack marqueeTrackTrust flex w-max items-center gap-12"
+              className="marqueeTrack marqueeTrackTrust flex w-max items-center gap-24"
               style={{ animationPlayState: pausedTrust ? "paused" : "running" }}
             >
               {[...trustedLogos, ...trustedLogos].map((logo, idx) => (
-                <div key={`${logo.label}-${idx}`} className="flex items-center gap-12">
-                  <span
-                    className={`${logo.className} whitespace-nowrap text-[rgba(255,255,255,0.45)] transition-opacity duration-150 hover:opacity-75`}
-                  >
-                    {logo.label}
-                  </span>
-                  <span className="h-4 w-px shrink-0 bg-[rgba(255,255,255,0.08)]" />
+                <div key={`${logo.alt}-${idx}`} className="flex items-center gap-24">
+                  <LogoItem src={logo.src} alt={logo.alt} />
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="flex items-center py-4 md:py-4">
-          <div className="sticky left-0 z-10 hidden shrink-0 whitespace-nowrap bg-[#161616] px-12 font-mono text-[9px] uppercase tracking-[0.1em] text-[#3D3D3D] md:block">
+        <div className="flex items-center py-3">
+          <div className="sticky left-0 z-10 hidden shrink-0 whitespace-nowrap bg-[#161616] px-12 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6B6B] md:block">
             Ecosystem partners
           </div>
 
@@ -159,5 +152,45 @@ export default function TrustStrip() {
         }
       `}</style>
     </section>
+  );
+}
+
+function LogoItem({ src, alt }: { src: string; alt: string }) {
+  const [hasError, setHasError] = useState(false);
+
+  if (hasError) {
+    return <span className="inline-block h-[84px] w-[150px]" aria-hidden />;
+  }
+
+  return (
+    <span className="inline-flex w-[170px] items-center justify-center px-1 py-1">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        onError={() => setHasError(true)}
+        onLoad={(e) => {
+          const image = e.currentTarget as HTMLImageElement;
+          if (!image.naturalWidth || !image.naturalHeight || image.naturalWidth <= 1 || image.naturalHeight <= 1) {
+            setHasError(true);
+          }
+        }}
+        style={{
+          height: "84px",
+          width: "150px",
+          objectFit: "contain",
+          opacity: 0.95,
+          filter: "grayscale(1) brightness(1.9) contrast(1.1)",
+          transition: "opacity 150ms",
+          display: "block",
+        }}
+        onMouseEnter={(e) => {
+          (e.currentTarget as HTMLImageElement).style.opacity = "1";
+        }}
+        onMouseLeave={(e) => {
+          (e.currentTarget as HTMLImageElement).style.opacity = "0.95";
+        }}
+      />
+    </span>
   );
 }
