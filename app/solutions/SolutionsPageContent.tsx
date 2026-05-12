@@ -150,13 +150,13 @@ export default function SolutionsPageContent() {
                 onClick={openModal}
                 className="inline-flex items-center justify-center rounded-[6px] bg-[#B91C1C] px-8 py-3 font-sans text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-[#DC2626]"
               >
-                Book a Racko Meet -&gt;
+                Book a Racko Meet →
               </button>
               <Link
                 href="/assessment"
                 className="inline-flex items-center justify-center rounded-[6px] border border-[rgba(255,255,255,0.15)] bg-transparent px-8 py-3 font-sans text-[15px] font-medium text-white transition-colors duration-150 hover:bg-[rgba(255,255,255,0.06)]"
               >
-                Start a cloud readiness assessment -&gt;
+                Discover Racko Products →
               </Link>
             </div>
           </div>
