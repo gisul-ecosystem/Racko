@@ -1,7 +1,11 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResend(): Resend | null {
+  const key = process.env.RESEND_API_KEY?.trim();
+  if (!key) return null;
+  return new Resend(key);
+}
 
 function escapeHtml(text: unknown): string {
   if (text == null || text === "") return "";
@@ -29,10 +33,18 @@ export async function POST(request: Request) {
     message,
   } = body;
 
+  const resend = getResend();
+  const notificationEmail = process.env.NOTIFICATION_EMAIL?.trim();
+
+  if (!resend || !notificationEmail) {
+    console.error("book-meet: missing RESEND_API_KEY or NOTIFICATION_EMAIL");
+    return NextResponse.json({ error: "Email service is not configured" }, { status: 503 });
+  }
+
   try {
     await resend.emails.send({
       from: "Racko Website <onboarding@resend.dev>",
-      to: [process.env.NOTIFICATION_EMAIL!],
+      to: [notificationEmail],
       subject: `New Racko Meet Request — ${company} (${industry})`,
       html: `
         <div style="font-family: monospace; 
