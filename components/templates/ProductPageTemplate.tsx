@@ -72,7 +72,7 @@ export default function ProductPageTemplate({ slug }: ProductPageRouteProps) {
     <main className="min-w-0 bg-[#0A0A0A]">
       {/* 1. Hero */}
       <section className="bg-[#0A0A0A] pb-16 pt-[140px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-16">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 md:px-16">
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#B91C1C]">
             {eyebrow}
           </p>
@@ -147,7 +147,7 @@ export default function ProductPageTemplate({ slug }: ProductPageRouteProps) {
 
       {/* 4. Key features */}
       <section className="bg-[#0E0E0E] py-20">
-        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-16">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 md:px-16">
           <motion.div {...fadeUp} className="text-center">
             <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#3D3D3D]">
               Key features
@@ -176,7 +176,7 @@ export default function ProductPageTemplate({ slug }: ProductPageRouteProps) {
 
       {/* 5. Use cases by industry */}
       <section className="bg-[#0A0A0A] py-20">
-        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-16">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 md:px-16">
           <motion.div {...fadeUp} className="text-center">
             <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#3D3D3D]">
               Use cases by industry
@@ -199,7 +199,7 @@ export default function ProductPageTemplate({ slug }: ProductPageRouteProps) {
 
       {/* 6. How it works */}
       <section className="bg-[#0E0E0E] py-20">
-        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-16">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 md:px-16">
           <motion.div {...fadeUp} className="text-center">
             <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#3D3D3D]">
               How it works
@@ -265,9 +265,9 @@ export default function ProductPageTemplate({ slug }: ProductPageRouteProps) {
 
       {/* Bottom ready block */}
       <section className="bg-[#0A0A0A] pb-24 pt-0">
-        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-16">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 md:px-16">
           <div
-            className={`mx-auto max-w-[800px] rounded-lg border border-[rgba(185,28,28,0.15)] bg-[rgba(185,28,28,0.06)] px-16 py-12 text-center ${
+            className={`mx-auto max-w-[800px] rounded-lg border border-[rgba(185,28,28,0.15)] bg-[rgba(185,28,28,0.06)] px-5 py-10 text-center sm:px-8 sm:py-11 md:px-12 md:py-12 lg:px-16 ${
               isCloudLabs ? "my-24" : "mt-20"
             }`}
           >

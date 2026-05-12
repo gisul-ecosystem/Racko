@@ -221,7 +221,7 @@ export default function CloudLabsPageContent() {
     <main className="min-w-0 bg-[#0A0A0A]">
       {/* Hero */}
       <section className="bg-[#0A0A0A] pb-20 pt-[140px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-16">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 md:px-16">
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#B91C1C]">
             CLOUDLABS &amp; WORKSPACES
           </p>
@@ -255,7 +255,7 @@ export default function CloudLabsPageContent() {
 
       {/* What You Can Launch */}
       <section className="bg-[#0E0E0E] py-24">
-        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-16">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 md:px-16">
           <motion.p {...fadeUp} className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#3D3D3D]">
             ENVIRONMENT TYPES
           </motion.p>
@@ -348,7 +348,7 @@ export default function CloudLabsPageContent() {
 
       {/* Industry use cases */}
       <section className="bg-[#0E0E0E] py-24">
-        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-16">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 md:px-16">
           <motion.p {...fadeUp} className="text-center font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#3D3D3D]">
             USE CASES BY INDUSTRY
           </motion.p>

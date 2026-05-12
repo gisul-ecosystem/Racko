@@ -116,7 +116,7 @@ export default function ProductsPage() {
   return (
     <>
       <section className="bg-[#0A0A0A] pb-20 pt-[140px]">
-        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-16">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 md:px-16">
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#B91C1C]">
             PRODUCTS
           </p>
@@ -131,7 +131,7 @@ export default function ProductsPage() {
       </section>
 
       <section className="bg-[#0E0E0E] py-20">
-        <div className="mx-auto w-full max-w-[1280px] px-6 md:px-16">
+        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 md:px-16">
           <div className="overflow-hidden rounded-lg bg-[rgba(185,28,28,0.1)] p-px">
             <div className="grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-3">
               {PRODUCTS.map((product) => {

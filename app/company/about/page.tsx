@@ -121,7 +121,7 @@ export default function CompanyAboutPage() {
           </div>
 
           <div className="min-w-0">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {partnerBadges.map((badge) => (
                 <div
                   key={badge.name}
@@ -131,7 +131,7 @@ export default function CompanyAboutPage() {
                   <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#3D3D3D]">{badge.status}</p>
                 </div>
               ))}
-              <div className="col-span-2 rounded-[4px] border border-[rgba(255,255,255,0.08)] bg-[#1A1A1A] p-6 text-center">
+              <div className="col-span-full rounded-[4px] border border-[rgba(255,255,255,0.08)] bg-[#1A1A1A] p-6 text-center sm:col-span-2">
                 <p className="font-sans text-sm font-semibold text-white">Webyne Data Centre</p>
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#3D3D3D]">
                   Infrastructure Partner

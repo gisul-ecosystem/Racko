@@ -111,7 +111,7 @@ export default function ProductsPreview({
         <div className="absolute bottom-0 left-0 right-0 h-20 bg-[linear-gradient(to_top,#0A0A0A,transparent)]" />
       </div>
 
-      <div className="relative z-[1] mx-auto w-full max-w-[1280px] px-6 py-20 md:px-12">
+      <div className="relative z-[1] mx-auto w-full max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 md:px-12">
         <div>
           <motion.div
             {...fadeUpBase}
@@ -212,9 +212,9 @@ export default function ProductsPreview({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ delay: 0.5, duration: 0.5, ease: "easeOut" }}
-        className="relative z-[1] border-t border-[rgba(255,255,255,0.08)] bg-[rgba(10,10,10,0.9)] px-6 py-5 md:px-16"
+        className="relative z-[1] border-t border-[rgba(255,255,255,0.08)] bg-[rgba(10,10,10,0.9)] px-4 py-5 sm:px-6 md:px-16"
       >
-        <div className="mx-auto grid w-full max-w-[1280px] grid-cols-2 gap-4 lg:flex lg:items-center">
+        <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-4 sm:grid-cols-2 lg:flex lg:items-center">
           {[
             { icon: <Clock size={15} color="#B91C1C" />, value: "10", label: "Cloud Products" },
             { icon: <Shield size={15} color="#B91C1C" />, value: "24/7", label: "Managed Ops" },

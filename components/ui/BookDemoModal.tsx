@@ -422,7 +422,7 @@ export default function BookDemoModal() {
                             <label className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.06em] text-[#A1A1A1]">
                               Preferred Time
                             </label>
-                            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                            <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 sm:grid-cols-3">
                               {timeSlots.map((slot) => {
                                 const selected = formData.timeSlot === slot;
                                 return (

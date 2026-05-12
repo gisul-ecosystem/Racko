@@ -88,7 +88,7 @@ export default function PlatformPage() {
 
       <section className="bg-[#0E0E0E] py-[120px]">
         <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-8">
-          <div className="grid gap-[1px] bg-[rgba(255,255,255,0.08)] lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-[1px] bg-[rgba(255,255,255,0.08)] lg:grid-cols-3">
             {environmentPillars.map((pillar) => (
               <article
                 key={pillar.title}

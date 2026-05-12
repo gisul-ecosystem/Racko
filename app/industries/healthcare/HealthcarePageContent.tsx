@@ -247,7 +247,7 @@ export default function HealthcarePageContent() {
       </section>
 
       <section className="bg-[#0E0E0E] py-24">
-        <div className="mx-auto max-w-[700px] rounded-[8px] border border-[rgba(185,28,28,0.15)] bg-[rgba(185,28,28,0.06)] px-8 py-12 text-center sm:px-16">
+        <div className="mx-auto max-w-[700px] rounded-[8px] border border-[rgba(185,28,28,0.15)] bg-[rgba(185,28,28,0.06)] px-4 py-10 text-center sm:px-8 sm:py-12 md:px-16">
           <h3 className="font-sans text-[28px] font-extrabold leading-[1.15] text-white md:text-[32px]">
             Building healthcare software or managing clinical infrastructure?
           </h3>
