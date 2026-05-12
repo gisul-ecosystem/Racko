@@ -194,7 +194,7 @@ export default function ProductsPreview({
               >
                 <Link
                   href={product.href}
-                  className="group block rounded-[10px] border border-[rgba(255,255,255,0.1)] bg-[rgba(15,15,15,0.85)] p-5 backdrop-blur-[12px] transition-all duration-150 hover:border-[rgba(255,255,255,0.2)] hover:bg-[rgba(22,22,22,0.9)]"
+                  className="group flex h-[220px] flex-col rounded-[10px] border border-[rgba(255,255,255,0.1)] bg-[rgba(15,15,15,0.85)] p-5 backdrop-blur-[12px] transition-all duration-150 hover:border-[rgba(255,255,255,0.2)] hover:bg-[rgba(22,22,22,0.9)]"
                 >
                   <CardTop number={product.number} />
                   <IconBox icon={<Database size={18} color="#B91C1C" />} />

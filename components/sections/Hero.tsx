@@ -321,7 +321,7 @@ export default function Hero({ bgImage }: HeroProps) {
                 )}
                 {activeTab === "monitor" && (
                   <motion.div key="monitor" {...tabTransition}>
-                    <div className="mb-3 grid grid-cols-3 gap-1.5">
+                    <div className="mb-3 grid grid-cols-1 gap-1.5 sm:grid-cols-3">
                       <div className="rounded-[3px] border border-[rgba(255,255,255,0.07)] bg-[rgba(255,255,255,0.03)] px-2.5 py-2">
                         <p className="font-mono text-[8px] text-[#3D3D3D]">UPTIME</p>
                         <p className="font-sans text-[16px] font-bold text-white">99.98%</p>

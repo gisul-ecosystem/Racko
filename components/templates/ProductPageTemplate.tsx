@@ -228,14 +228,13 @@ export default function ProductPageTemplate({ slug }: ProductPageRouteProps) {
         <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center justify-center gap-[14px] px-6 text-center md:flex-row md:px-16">
           {isCloudLabs ? (
             <>
-              <button
-                type="button"
-                onClick={openModal}
+              <Link
+                href="/products"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-[#B91C1C] px-8 py-3 font-sans text-[15px] font-semibold text-white transition-all duration-200 hover:bg-[#DC2626] md:w-auto"
               >
-                Design a CloudLabs Environment
+                Discover Racko Products
                 <span className="font-mono text-[14px]">→</span>
-              </button>
+              </Link>
               <Link
                 href="/cloudlabs"
                 className="inline-flex w-full items-center justify-center rounded-[6px] border border-[rgba(255,255,255,0.15)] bg-transparent px-8 py-3 font-sans text-[15px] font-medium text-white transition-colors duration-150 hover:bg-[rgba(255,255,255,0.06)] md:w-auto"
@@ -291,14 +290,13 @@ export default function ProductPageTemplate({ slug }: ProductPageRouteProps) {
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
               {isCloudLabs ? (
                 <>
-                  <button
-                    type="button"
-                    onClick={openModal}
+                  <Link
+                    href="/products"
                     className="inline-flex items-center justify-center gap-2 rounded-[6px] bg-[#B91C1C] px-8 py-3 font-sans text-[15px] font-semibold text-white transition-all duration-200 hover:bg-[#DC2626]"
                   >
-                    Design a CloudLabs Environment
+                    Discover Racko Products
                     <span className="font-mono text-[14px]">→</span>
-                  </button>
+                  </Link>
                   <Link
                     href="/cloudlabs"
                     className="font-mono text-[12px] text-[#B91C1C] transition-colors hover:text-[#DC2626]"

@@ -14,30 +14,24 @@ const trustedLogos = [
   { src: "/images/logos/startiformai.png", alt: "StartiformAI" },
   { src: "/images/logos/springpeople.png", alt: "SpringPeople" },
   { src: "/images/logos/teamlease.png", alt: "TeamLease Digital" },
-  { src: "/images/logos/fermion.png", alt: "Fermion" },
+  { src: "/images/logos/ausmallfin.png", alt: "Fermion" },
   { src: "/images/logos/webyne.png", alt: "Webyne" },
 ] as const;
 
-type EcosystemPartner = {
-  label: string;
-  className: string;
-  azure?: boolean;
-};
-
-const ecosystemPartners: EcosystemPartner[] = [
-  { label: "aws", className: "text-[18px] font-extrabold text-[rgba(255,153,0,0.7)] hover:text-[rgba(255,153,0,1)]" },
-  { label: "Azure", className: "text-[13px] font-semibold text-[rgba(255,255,255,0.6)]" , azure: true },
-  { label: "Google Cloud", className: "text-[13px] font-medium text-[rgba(255,255,255,0.5)]" },
-  { label: "ORACLE", className: "text-[12px] font-bold tracking-[0.06em] text-[rgba(255,70,30,0.7)] hover:text-[rgba(255,70,30,1)]" },
-  { label: "Anthropic", className: "text-[12px] font-medium italic text-[rgba(255,255,255,0.45)]" },
-  { label: "OpenAI", className: "text-[12px] font-semibold text-[rgba(255,255,255,0.5)]" },
-  { label: "GitHub Copilot", className: "text-[11px] font-medium text-[rgba(255,255,255,0.4)]" },
-  { label: "Cursor", className: "font-mono text-[12px] font-semibold text-[rgba(255,255,255,0.45)]" },
-  { label: "ZOHO", className: "text-[13px] font-bold tracking-[0.05em] text-[rgba(255,100,0,0.6)] hover:text-[rgba(255,100,0,1)]" },
-  { label: "Microsoft", className: "text-[12px] font-normal text-[rgba(255,255,255,0.4)]" },
-  { label: "Skillable", className: "text-[12px] font-semibold text-[rgba(255,255,255,0.4)]" },
-  { label: "CompTIA", className: "text-[12px] font-semibold text-[rgba(255,255,255,0.4)]" },
-];
+const ecosystemLogos = [
+  { src: "/images/ecosystem/aws.png", alt: "AWS" },
+  { src: "/images/ecosystem/azure.svg", alt: "Azure" },
+  { src: "/images/ecosystem/google.png", alt: "Google Cloud" },
+  { src: "/images/ecosystem/oracle.png", alt: "Oracle" },
+  { src: "/images/ecosystem/anthropic.png", alt: "Anthropic" },
+  { src: "/images/ecosystem/OpenAI.png", alt: "OpenAI" },
+  { src: "/images/ecosystem/copliot.png", alt: "GitHub Copilot" },
+  { src: "/images/ecosystem/cursor.png", alt: "Cursor" },
+  { src: "/images/ecosystem/zoho.png", alt: "Zoho" },
+  { src: "/images/ecosystem/microsoft.png", alt: "Microsoft" },
+  { src: "/images/ecosystem/Skillable.svg", alt: "Skillable" },
+  { src: "/images/ecosystem/comptia.png", alt: "CompTIA" },
+] as const;
 
 export default function TrustStrip() {
   const [pausedTrust, setPausedTrust] = useState(false);
@@ -93,21 +87,9 @@ export default function TrustStrip() {
               className="marqueeTrack marqueeTrackPartners flex w-max items-center gap-8"
               style={{ animationPlayState: pausedPartners ? "paused" : "running" }}
             >
-              {[...ecosystemPartners, ...ecosystemPartners].map((partner, idx) => (
-                <div key={`${partner.label}-${idx}`} className="flex items-center gap-8">
-                  <span className={`whitespace-nowrap transition-opacity duration-150 hover:opacity-100 ${partner.className}`}>
-                    {partner.azure ? (
-                      <span className="inline-flex items-center gap-1.5">
-                        <span
-                          className="inline-block h-0 w-0 border-b-[7px] border-l-[5px] border-r-[5px] border-b-[#0078D4] border-l-transparent border-r-transparent"
-                          aria-hidden
-                        />
-                        {partner.label}
-                      </span>
-                    ) : (
-                      partner.label
-                    )}
-                  </span>
+              {[...ecosystemLogos, ...ecosystemLogos].map((logo, idx) => (
+                <div key={`${logo.alt}-${idx}`} className="flex items-center gap-8">
+                  <LogoItem src={logo.src} alt={logo.alt} forceWhite={logo.alt === "OpenAI"} />
                   <span className="h-4 w-px shrink-0 bg-[rgba(255,255,255,0.08)]" />
                 </div>
               ))}
@@ -155,7 +137,7 @@ export default function TrustStrip() {
   );
 }
 
-function LogoItem({ src, alt }: { src: string; alt: string }) {
+function LogoItem({ src, alt, forceWhite = false }: { src: string; alt: string; forceWhite?: boolean }) {
   const [hasError, setHasError] = useState(false);
 
   if (hasError) {
@@ -180,7 +162,7 @@ function LogoItem({ src, alt }: { src: string; alt: string }) {
           width: "150px",
           objectFit: "contain",
           opacity: 0.95,
-          filter: "grayscale(1) brightness(1.9) contrast(1.1)",
+          filter: forceWhite ? "brightness(0) invert(1)" : "grayscale(1) brightness(1.9) contrast(1.1)",
           transition: "opacity 150ms",
           display: "block",
         }}

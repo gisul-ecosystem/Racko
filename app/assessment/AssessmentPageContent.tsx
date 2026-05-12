@@ -88,17 +88,45 @@ export default function AssessmentPageContent() {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!form.consent || isSubmitting) return;
 
     setIsSubmitting(true);
-    console.log("Racko Meet request form data:", form);
 
-    window.setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const productInterest = [
+        form.role && `Role: ${form.role}`,
+        form.currentInfrastructure && `Infra: ${form.currentInfrastructure}`,
+        form.priorityWorkload && `Workload: ${form.priorityWorkload}`,
+      ].filter(Boolean);
+
+      const response = await fetch("/api/book-meet", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          company: form.company,
+          phone: form.phone,
+          companySize: "Via Assessment Form",
+          industry: form.industry,
+          productInterest,
+          goal: form.goal,
+          date: "Via Assessment Form",
+          timeSlot: "To be confirmed",
+          message: form.message,
+        }),
+      });
+
+      if (!response.ok) throw new Error("Failed");
+
       setIsSubmitted(true);
-    }, 1500);
+    } catch (error) {
+      console.error("Submission error:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

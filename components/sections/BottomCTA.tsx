@@ -143,10 +143,10 @@ export default function BottomCTA({ headline, subline }: BottomCTAProps) {
             Book a Racko Meet →
           </a>
           <a
-            href="/cloudlabs"
+            href="/products"
             className="inline-flex items-center justify-center rounded-[6px] border border-[rgba(255,255,255,0.2)] bg-transparent px-9 py-[14px] font-sans text-[15px] font-semibold text-white transition-all duration-150 hover:border-[rgba(255,255,255,0.35)] hover:bg-[rgba(255,255,255,0.06)]"
           >
-            Design a CloudLabs Environment
+            Discover Racko Products
           </a>
         </motion.div>
 

@@ -24,7 +24,6 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { useDemoModal } from "@/components/ui/DemoModalContext";
 
 type EnvCard = {
   num: string;
@@ -218,8 +217,6 @@ const fadeUp = {
 };
 
 export default function CloudLabsPageContent() {
-  const { openModal } = useDemoModal();
-
   return (
     <main className="min-w-0 bg-[#0A0A0A]">
       {/* Hero */}
@@ -239,14 +236,13 @@ export default function CloudLabsPageContent() {
             managed lifecycle support.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <button
-              type="button"
-              onClick={openModal}
+            <Link
+              href="/products"
               className="inline-flex items-center justify-center gap-2 rounded-[6px] bg-[#B91C1C] px-8 py-3 font-sans text-[15px] font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-[#DC2626]"
             >
-              Design a CloudLabs Environment
+              Discover Racko Products
               <span className="font-mono text-[14px]">→</span>
-            </button>
+            </Link>
             <Link
               href="/industries"
               className="inline-flex items-center justify-center rounded-[6px] border border-[rgba(255,255,255,0.2)] bg-transparent px-8 py-3 font-sans text-[15px] font-medium text-white transition-colors duration-150 hover:border-[rgba(255,255,255,0.35)] hover:bg-[rgba(255,255,255,0.06)]"
@@ -320,14 +316,13 @@ export default function CloudLabsPageContent() {
               template-based provisioning, time-boxed access, auto-cleanup, usage dashboards, cost guardrails, and
               lifecycle management. So teams get environments fast, and administrators keep full visibility and control.
             </p>
-            <button
-              type="button"
-              onClick={openModal}
+            <Link
+              href="/products"
               className="mt-8 inline-flex items-center gap-2 font-mono text-[12px] text-[#B91C1C] transition-colors hover:text-[#DC2626]"
             >
-              Design a CloudLabs Environment
+              Discover Racko Products
               <span aria-hidden>→</span>
-            </button>
+            </Link>
           </motion.div>
           <motion.div {...fadeUp} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {controlChips.map((chip) => {
@@ -394,14 +389,13 @@ export default function CloudLabsPageContent() {
             infrastructure — and get it running.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-            <button
-              type="button"
-              onClick={openModal}
+            <Link
+              href="/products"
               className="inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-[#B91C1C] px-8 py-3 font-sans text-[15px] font-semibold text-white transition-all duration-200 hover:bg-[#DC2626] sm:w-auto"
             >
-              Design a CloudLabs Environment
+              Discover Racko Products
               <span className="font-mono text-[14px]">→</span>
-            </button>
+            </Link>
             <Link
               href="/company/contact"
               className="inline-flex w-full items-center justify-center font-mono text-[12px] text-[#B91C1C] transition-colors hover:text-[#DC2626] sm:w-auto"

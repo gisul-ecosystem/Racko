@@ -34,7 +34,7 @@ const footerColumns: FooterColumn[] = [
       { label: "Events & Hackathons", href: "/cloudlabs#events" },
       { label: "LMS Integration", href: "/cloudlabs#lms" },
     ],
-    footerCta: { label: "Design a CloudLabs Environment →", href: "/cloudlabs" },
+    footerCta: { label: "Discover Racko Products →", href: "/products" },
   },
   {
     title: "Industries",

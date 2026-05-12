@@ -96,10 +96,10 @@ export default function CloudLabsSection() {
 
             <div className="mt-8">
               <Link
-                href="/cloudlabs"
+                href="/products"
                 className="inline-flex items-center justify-center rounded-[5px] bg-[#B91C1C] px-7 py-[11px] font-sans text-[13px] font-medium text-white transition-all duration-150 hover:-translate-y-[1px] hover:bg-[#DC2626]"
               >
-                Design a CloudLabs Environment →
+                Discover Racko Products →
               </Link>
             </div>
           </motion.div>
@@ -133,7 +133,7 @@ export default function CloudLabsSection() {
                 ))}
               </div>
 
-              <div className="mt-4 grid grid-cols-3 gap-2">
+              <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {[
                   { label: "ACTIVE LABS", value: "12" },
                   { label: "USERS", value: "847" },

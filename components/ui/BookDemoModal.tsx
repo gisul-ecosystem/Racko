@@ -91,6 +91,7 @@ export default function BookDemoModal() {
   const [errors, setErrors] = useState<Errors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
   const today = useMemo(() => new Date().toISOString().split("T")[0], []);
 
@@ -100,6 +101,7 @@ export default function BookDemoModal() {
     setErrors({});
     setIsSubmitting(false);
     setIsSuccess(false);
+    setSubmitError(false);
   };
 
   useEffect(() => {
@@ -174,16 +176,30 @@ export default function BookDemoModal() {
 
   const handleSubmit = async () => {
     if (!validateCurrentStep()) return;
+    setSubmitError(false);
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1800));
-    // eslint-disable-next-line no-console
-    console.log("Racko Meet booked:", formData);
-    setIsSubmitting(false);
-    setIsSuccess(true);
+
+    try {
+      const response = await fetch("/api/book-meet", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) throw new Error("Failed");
+
+      setSubmitError(false);
+      setIsSuccess(true);
+    } catch (error) {
+      console.error("Submission error:", error);
+      setSubmitError(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputBase =
-    "w-full rounded-[6px] border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.04)] px-[14px] py-[11px] font-sans text-[14px] text-white outline-none transition-colors duration-150 placeholder:text-[#3D3D3D] focus:border-[rgba(185,28,28,0.6)]";
+    "w-full rounded-[6px] border border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.05)] px-[14px] py-[11px] font-sans text-[14px] text-white outline-none transition-colors duration-150 placeholder:text-[#6B6B6B] focus:border-[rgba(185,28,28,0.6)]";
 
   return (
     <AnimatePresence>
@@ -205,17 +221,22 @@ export default function BookDemoModal() {
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex shrink-0 items-center justify-between border-b border-[rgba(255,255,255,0.08)] bg-[#161616] px-4 py-4 sm:px-6 sm:py-5">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-5 w-5 items-center justify-center rounded-[4px] bg-[#B91C1C] font-mono text-[11px] font-bold text-white">
-                  R
-                </div>
-                <p className="font-sans text-[15px] font-bold text-white">Book a Racko Meet</p>
+              <div className="flex min-w-0 items-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/racko-logo.png"
+                  alt="Racko"
+                  width={128}
+                  height={34}
+                  className="h-7 w-auto shrink-0 sm:h-8"
+                  decoding="async"
+                />
               </div>
               <button
                 type="button"
                 aria-label="Close"
                 onClick={closeModal}
-                className="flex h-8 w-8 items-center justify-center rounded-[6px] border border-[rgba(255,255,255,0.1)] text-[#6B6B6B] transition-colors duration-150 hover:bg-[rgba(255,255,255,0.06)] hover:text-white"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[rgba(255,255,255,0.14)] text-[#A1A1A1] transition-colors duration-150 hover:bg-[rgba(255,255,255,0.08)] hover:text-white"
               >
                 <X size={14} />
               </button>
@@ -229,7 +250,7 @@ export default function BookDemoModal() {
                       <span
                         key={label}
                         className={`font-mono text-[9px] uppercase tracking-[0.08em] ${
-                          step === idx + 1 ? "text-white" : "text-[#3D3D3D]"
+                          step === idx + 1 ? "text-white" : "text-[#9CA3AF]"
                         }`}
                       >
                         {label}
@@ -338,7 +359,7 @@ export default function BookDemoModal() {
                           </div>
 
                           <div className="mb-3.5">
-                            <label className="mb-2 block font-mono text-[9px] uppercase tracking-[0.06em] text-[#6B6B6B]">
+                            <label className="mb-2 block font-mono text-[9px] uppercase tracking-[0.06em] text-[#A1A1A1]">
                               WHAT DO YOU NEED
                             </label>
                             <div className="flex flex-wrap gap-2">
@@ -352,7 +373,7 @@ export default function BookDemoModal() {
                                     className={`rounded-full border px-3 py-2 text-left font-mono text-[10px] font-medium transition-colors duration-150 ${
                                       selected
                                         ? "border-[#B91C1C] bg-[rgba(185,28,28,0.1)] text-white"
-                                        : "border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.04)] text-[#6B6B6B] hover:border-[rgba(255,255,255,0.16)]"
+                                        : "border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.05)] text-[#9CA3AF] hover:border-[rgba(255,255,255,0.22)] hover:text-[#D1D5DB]"
                                     }`}
                                   >
                                     {opt.label}
@@ -398,7 +419,7 @@ export default function BookDemoModal() {
                           />
 
                           <div className="mb-3">
-                            <label className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.06em] text-[#6B6B6B]">
+                            <label className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.06em] text-[#A1A1A1]">
                               Preferred Time
                             </label>
                             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -414,7 +435,7 @@ export default function BookDemoModal() {
                                     className={`rounded-[6px] border px-2 py-2.5 text-center font-mono text-[11px] transition-all duration-150 ${
                                       selected
                                         ? "border-[#B91C1C] bg-[rgba(185,28,28,0.12)] text-white"
-                                        : "border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.04)] text-[#6B6B6B] hover:border-[rgba(255,255,255,0.2)] hover:bg-[rgba(255,255,255,0.06)] hover:text-[#A1A1A1]"
+                                        : "border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.05)] text-[#9CA3AF] hover:border-[rgba(255,255,255,0.24)] hover:bg-[rgba(255,255,255,0.08)] hover:text-[#E5E7EB]"
                                     }`}
                                   >
                                     {slot}
@@ -425,7 +446,7 @@ export default function BookDemoModal() {
                             {errors.timeSlot ? (
                               <p className="mt-1 text-[11px] text-[#EF4444]">{errors.timeSlot}</p>
                             ) : null}
-                            <p className="mt-2 font-mono text-[10px] text-[#3D3D3D]">
+                            <p className="mt-2 font-mono text-[10px] text-[#6B6B6B]">
                               All times in IST (India Standard Time)
                             </p>
                           </div>
@@ -434,54 +455,64 @@ export default function BookDemoModal() {
                     </motion.div>
                   </AnimatePresence>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[rgba(255,255,255,0.06)] pt-5">
-                    {step > 1 ? (
-                      <button
-                        type="button"
-                        onClick={() => setStep((prev) => (prev - 1) as 1 | 2 | 3)}
-                        className="font-mono text-[12px] text-[#6B6B6B] transition-colors hover:text-white"
-                      >
-                        ← Back
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={closeModal}
-                        className="font-mono text-[12px] text-[#6B6B6B] transition-colors hover:text-white"
-                      >
-                        Cancel
-                      </button>
-                    )}
+                  <div className="mt-6 border-t border-[rgba(255,255,255,0.06)] pt-5">
+                    {step === 3 && submitError ? (
+                      <p className="mb-3 text-center font-mono text-[11px] text-[#EF4444]">
+                        Something went wrong. Please try again or email us at cloud@racko.in
+                      </p>
+                    ) : null}
+                    <div className="flex items-center justify-between">
+                      {step > 1 ? (
+                        <button
+                          type="button"
+                          onClick={() => setStep((prev) => (prev - 1) as 1 | 2 | 3)}
+                          className="font-mono text-[12px] text-[#A1A1A1] transition-colors hover:text-white"
+                        >
+                          ← Back
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={closeModal}
+                          className="font-mono text-[12px] text-[#A1A1A1] transition-colors hover:text-white"
+                        >
+                          Cancel
+                        </button>
+                      )}
 
-                    {step < 3 ? (
-                      <button
-                        type="button"
-                        onClick={validateAndNext}
-                        className="inline-flex items-center rounded-[6px] bg-[#B91C1C] px-6 py-[11px] font-sans text-[14px] font-medium text-white transition-colors hover:bg-[#DC2626]"
-                      >
-                        Continue
-                        <ChevronRight size={14} className="ml-1.5" />
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={handleSubmit}
-                        disabled={isSubmitting}
-                        className="inline-flex items-center rounded-[6px] bg-[#B91C1C] px-6 py-[11px] font-sans text-[14px] font-medium text-white transition-colors hover:bg-[#DC2626] disabled:cursor-not-allowed disabled:opacity-60"
-                      >
-                        {isSubmitting ? (
-                          <>
-                            <span className="mr-2 h-4 w-4 rounded-full border-2 border-[rgba(255,255,255,0.3)] border-t-white animate-[spin_0.8s_linear_infinite]" />
-                            Scheduling...
-                          </>
-                        ) : (
-                          <>
-                            Confirm Meet
-                            <ChevronRight size={14} className="ml-1.5" />
-                          </>
-                        )}
-                      </button>
-                    )}
+                      {step < 3 ? (
+                        <button
+                          type="button"
+                          onClick={validateAndNext}
+                          className="inline-flex items-center rounded-[6px] bg-[#B91C1C] px-6 py-[11px] font-sans text-[14px] font-medium text-white transition-colors hover:bg-[#DC2626]"
+                        >
+                          Continue
+                          <ChevronRight size={14} className="ml-1.5" />
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSubmitError(false);
+                            void handleSubmit();
+                          }}
+                          disabled={isSubmitting}
+                          className="inline-flex items-center rounded-[6px] bg-[#B91C1C] px-6 py-[11px] font-sans text-[14px] font-medium text-white transition-colors hover:bg-[#DC2626] disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          {isSubmitting ? (
+                            <>
+                              <span className="mr-2 h-4 w-4 rounded-full border-2 border-[rgba(255,255,255,0.3)] border-t-white animate-[spin_0.8s_linear_infinite]" />
+                              Scheduling...
+                            </>
+                          ) : (
+                            <>
+                              Confirm Meet
+                              <ChevronRight size={14} className="ml-1.5" />
+                            </>
+                          )}
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -504,12 +535,11 @@ export default function BookDemoModal() {
                   Your Racko Meet is confirmed.
                 </h3>
                 <p className="mx-auto max-w-[340px] font-sans text-[14px] leading-[1.65] text-[#A1A1A1]">
-                  Thanks {formData.name.split(" ")[0] || "there"}. Racko will review your workload and
-                  recommend the right cloud path — VPS, Dedicated Cloud, Private Cloud, GPU,
-                  CloudLabs, storage, backup, or managed operations.
+                  Thanks {formData.name.split(" ")[0] || "there"}. A Racko Cloud specialist will confirm your slot
+                  within one business day and reach out to discuss your workload requirements.
                 </p>
 
-                <div className="mx-auto mt-6 max-w-[360px] rounded-[8px] border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.04)] px-5 py-4 text-left">
+                <div className="mx-auto mt-6 w-full max-w-[420px] divide-y divide-[rgba(255,255,255,0.08)] rounded-[8px] border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.04)] px-5 py-1 text-left">
                   <SummaryRow label="COMPANY" value={formData.company} />
                   <SummaryRow label="DATE" value={formData.date} />
                   <SummaryRow label="TIME" value={`${formData.timeSlot} IST`} />
@@ -542,7 +572,7 @@ function Field({
 }) {
   return (
     <div className="mb-3.5">
-      <label className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.06em] text-[#6B6B6B]">
+      <label className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.06em] text-[#A1A1A1]">
         {label}
       </label>
       {input}
@@ -585,26 +615,26 @@ function CustomSelect({
 
   return (
     <div ref={ref} className="relative mb-3.5">
-      <label className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.06em] text-[#6B6B6B]">
+      <label className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.06em] text-[#A1A1A1]">
         {label}
       </label>
 
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex w-full items-center justify-between rounded-[6px] bg-[rgba(255,255,255,0.04)] px-[14px] py-[11px] text-left transition-colors duration-150 ${
+        className={`flex w-full items-center justify-between rounded-[6px] bg-[rgba(255,255,255,0.05)] px-[14px] py-[11px] text-left transition-colors duration-150 ${
           error
             ? "border border-[rgba(239,68,68,0.6)]"
             : isOpen
               ? "border border-[rgba(185,28,28,0.6)]"
-              : "border border-[rgba(255,255,255,0.1)]"
+              : "border border-[rgba(255,255,255,0.12)]"
         }`}
       >
-        <span className={`font-sans text-[14px] ${value ? "text-white" : "text-[#3D3D3D]"}`}>
+        <span className={`font-sans text-[14px] ${value ? "text-white" : "text-[#8A8A8A]"}`}>
           {selectedLabel ?? placeholder}
         </span>
         <span
-          className={`text-xs leading-none text-[#6B6B6B] transition-transform duration-200 ${
+          className={`text-xs leading-none text-[#9CA3AF] transition-transform duration-200 ${
             isOpen ? "rotate-180" : "rotate-0"
           }`}
         >
@@ -649,9 +679,13 @@ function CustomSelect({
 
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between py-1.5">
-      <span className="font-mono text-[10px] text-[#3D3D3D]">{label}</span>
-      <span className="font-sans text-[13px] text-white">{value || "-"}</span>
+    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-x-5 gap-y-1 py-3.5 sm:grid-cols-[6.25rem_minmax(0,1fr)] sm:gap-x-6">
+      <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A8A8A]">
+        {label}
+      </span>
+      <span className="min-w-0 text-right font-sans text-[13px] leading-snug text-white sm:text-[14px]">
+        {value || "—"}
+      </span>
     </div>
   );
 }

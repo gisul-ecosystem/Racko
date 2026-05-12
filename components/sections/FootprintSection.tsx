@@ -12,7 +12,7 @@ const partners = ["AWS", "GCP", "Azure", "Oracle", "OpenAI", "Anthropic"];
 
 export default function FootprintSection() {
   return (
-    <section className="min-h-0 overflow-x-hidden bg-[#0A0A0A] py-0">
+    <section className="min-h-0 overflow-x-hidden bg-[#030304] py-0">
       <div className="mx-auto grid w-full max-w-[1600px] items-center gap-10 px-4 py-12 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:py-0 xl:px-8">
         <div className="min-w-0">
           <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-crimson-500">
